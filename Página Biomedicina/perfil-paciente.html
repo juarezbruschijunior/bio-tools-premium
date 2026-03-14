@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Paciente | BioTools</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="perfil.css">
+    <!-- Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body class="perfil-body">
+
+    <header class="page-header-perfil">
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <a href="index.html" class="btn-perfil btn-outline" style="border-color: #ffffff55; color: white;">
+                <ion-icon name="arrow-back-outline"></ion-icon> Início
+            </a>
+            <div>
+                <h2>Perfil do Paciente</h2>
+                <small>BioTools | Gestão Clínica</small>
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn-perfil btn-edit"><ion-icon name="create-outline"></ion-icon> Editar Ficha</button>
+            <button class="btn-perfil btn-export"><ion-icon name="document-text-outline"></ion-icon> Exportar PDF</button>
+        </div>
+    </header>
+
+    <main class="perfil-container">
+        
+        <!-- 1. Dados Pessoais -->
+        <section class="perfil-section">
+            <div class="section-header">
+                <ion-icon name="person-circle-outline"></ion-icon>
+                <h3>Dados Pessoais</h3>
+            </div>
+            <div class="bio-info-list">
+                <div class="bio-info-item"><strong>Nome:</strong> <span>João da Silva</span></div>
+                <div class="bio-info-item"><strong>Idade / Sexo:</strong> <span>32 anos / Masc.</span></div>
+                <div class="bio-info-item"><strong>Objetivo:</strong> <span class="badge-perfil">Ganho de Massa</span></div>
+                <div class="bio-info-item"><strong>Condições:</strong> <span>Hipertensão, Diabetes</span></div>
+            </div>
+        </section>
+
+        <!-- 2. Avaliação Física -->
+        <section class="perfil-section">
+            <div class="section-header">
+                <ion-icon name="fitness-outline"></ion-icon>
+                <h3>Avaliação Física</h3>
+            </div>
+            <div class="metrics-grid">
+                    <div style="display: flex; gap: 15px; align-items: flex-end;">
+                        <div style="flex: 1;">
+                            <label for="pesoPaciente" style="font-size: 0.7rem; color: #7f8c8d; display: block; margin-bottom: 3px;">Peso (kg)</label>
+                            <input type="number" id="pesoPaciente" class="input-perfil-edit" value="82" step="0.1">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="alturaPaciente" style="font-size: 0.7rem; color: #7f8c8d; display: block; margin-bottom: 3px;">Altura (m)</label>
+                            <input type="number" id="alturaPaciente" class="input-perfil-edit" value="1.80" step="0.01">
+                        </div>
+                        <button id="btn-salvar-biometria" class="btn-perfil btn-save-inline">
+                            <ion-icon name="checkmark-circle-outline"></ion-icon> Salvar
+                        </button>
+                    </div>
+                    <small id="last-update-tag" style="font-size: 0.7rem; color: #95a5a6; margin-top: 5px; display: block;">Última atualização: --/--/----</small>
+                </div>
+                <a href="calculadora-imc.html?source=profile&nome=João%20da%20Silva" class="metric-item" style="text-decoration: none; border-color: var(--perfil-primary); background: #f0f7ff;">
+                    <span class="label" style="color:var(--perfil-primary);">IMC (Calcular)</span>
+                    <span id="profile-imc-value" class="value" style="color:var(--perfil-accent);">25.3</span>
+                    <ion-icon name="open-outline" style="font-size: 0.8rem;"></ion-icon>
+                </a>
+                <a href="calculadora-gordura.html?source=profile&nome=João%20da%20Silva" class="metric-item" style="text-decoration: none; border-color: var(--perfil-primary); background: #f0f7ff; grid-column: span 2;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <div>
+                            <span class="label" style="color:var(--perfil-primary);">Composição Corporal (Jackson & Pollock)</span>
+                            <span id="profile-bf-percent" class="value" style="font-size: 1.5rem;">Aguardando...</span>
+                            <div style="font-size: 0.75rem; color: #7f8c8d; margin-top: 5px;">
+                                <span id="profile-bf-details">Clique em avaliar para iniciar.</span>
+                            </div>
+                        </div>
+                        <ion-icon name="open-outline" style="font-size: 1.2rem; color: var(--perfil-primary);"></ion-icon>
+                    </div>
+                </a>
+                <div class="metric-item"><span class="label">RCQ</span><span class="value">0.88</span></div>
+            </div>
+            <div style="margin-top: 15px; font-size: 0.85rem; color: #7f8c8d;">
+                <strong>Circunferências:</strong> Cintura: 88cm | Quadril: 100cm | Braço: 38cm | Panturrilha: 36cm
+            </div>
+        </section>
+
+        <!-- 3. Necessidades Energéticas -->
+        <section class="perfil-section">
+            <div class="section-header">
+                <ion-icon name="flame-outline"></ion-icon>
+                <h3>Necessidades Energéticas</h3>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-item"><span class="label">TMB</span><span class="value">1.850 kcal</span></div>
+                <div class="metric-item"><span class="label">GET</span><span class="value">2.600 kcal</span></div>
+            </div>
+            <div class="detalhe-item" style="margin-top: 15px;"><strong>Calculadora METs:</strong> <span>Ativo</span></div>
+        </section>
+
+        <!-- 4. Planejamento Dietético -->
+        <section class="perfil-section">
+            <div class="section-header">
+                <ion-icon name="restaurant-outline"></ion-icon>
+                <h3>Planejamento Dietético</h3>
+            </div>
+            <div class="bio-info-list">
+                <div class="bio-info-item"><strong>Macronutrientes:</strong> <span>P:30% C:40% G:30%</span></div>
+                <div class="bio-info-item"><strong>Meta Hídrica:</strong> <span>2.8 Litros</span></div>
+                <div class="bio-info-item"><strong>Suporte Enteral:</strong> <span>Não</span></div>
+            </div>
+        </section>
+
+        <!-- 5. Avaliações Clínicas -->
+        <section class="perfil-section">
+            <div class="section-header">
+                <ion-icon name="pulse-outline"></ion-icon>
+                <h3>Avaliações Clínicas</h3>
+            </div>
+            <div class="bio-info-list">
+                <div class="bio-info-item"><strong>Risco Cardiov.:</strong> <span>Baixo</span></div>
+                <div class="bio-info-item"><strong>CKD-EPI:</strong> <span>95 ml/min</span></div>
+            </div>
+        </section>
+
+        <!-- 6. Ferramentas Esportivas -->
+        <section class="perfil-section">
+            <div class="section-header">
+                <ion-icon name="barbell-outline"></ion-icon>
+                <h3>Ferramentas Esportivas</h3>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-item"><span class="label">1RM Est.</span><span class="value">110 kg</span></div>
+                <div class="metric-item"><span class="label">Pace Alvo</span><span class="value">5:20/km</span></div>
+            </div>
+            <div class="detalhe-item" style="margin-top: 15px;"><strong>Hidratação Esp.:</strong> <span>700ml/hora</span></div>
+        </section>
+
+        <!-- 7. Evolução & Relatórios -->
+        <section class="perfil-section" style="grid-column: span 2;">
+            <div class="section-header">
+                <ion-icon name="analytics-outline"></ion-icon>
+                <h3>Evolução de Peso</h3>
+            </div>
+            <div class="chart-container">
+                <div class="chart-placeholder">
+                    <ion-icon name="stats-chart-outline"></ion-icon>
+                    <span>Gráfico de Evolução de Peso</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="perfil-section">
+            <div class="section-header">
+                <ion-icon name="pie-chart-outline"></ion-icon>
+                <h3>Composição Corporal</h3>
+            </div>
+            <div class="chart-container">
+                <div class="chart-placeholder">
+                    <ion-icon name="pie-chart-outline"></ion-icon>
+                    <span>Distribuição Corporal</span>
+                </div>
+            </div>
+        </section>
+
+
+
+    </main>
+
+    <footer class="perfil-footer">
+        <p>&copy; 2026 BioTools | Prontuário Nutricional Inteligente</p>
+    </footer>
+
+    <script src="perfil.js"></script>
+    <script>
+        // Lógica de Persistência Simulada para Composição Corporal
+        document.addEventListener('DOMContentLoaded', () => {
+            const pacienteID = "paciente_001"; // Hardcoded pare manter consistência no demo
+            const savedData = localStorage.getItem(`composição_${pacienteID}`);
+            
+            if (savedData) {
+                const res = JSON.parse(savedData);
+                document.getElementById('profile-bf-percent').innerHTML = `${res.percentualGordura}% <small style="font-size:0.8rem; font-weight:400; color:#7f8c8d;">(${res.classificacao})</small>`;
+                document.getElementById('profile-bf-details').innerHTML = `<strong>Massa Gorda:</strong> ${res.massaGorda} kg | <strong>Massa Magra:</strong> ${res.massaMagra} kg <br> <small>Última atualização: ${res.data}</small>`;
+            } else {
+                document.getElementById('profile-bf-percent').innerText = "14.5% (Exemplo)";
+                document.getElementById('profile-bf-details').innerText = "Realize uma nova avaliação para atualizar.";
+            }
+        });
+    </script>
+</body>
+</html>

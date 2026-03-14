@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de % de Gordura (J&P 7) | BioTools</title>
+    <link rel="stylesheet" href="calculadora-gordura.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body class="gordura-body">
+
+    <div class="gordura-container">
+        <div class="gordura-card">
+            <header class="gordura-header">
+                <h1>Percentual de Gordura</h1>
+                <p>Protocolo Jackson & Pollock (7 Dobras) + Equação de Siri</p>
+            </header>
+
+            <form id="gordura-form">
+                <div class="form-group">
+                    <label for="paciente-nome">Nome do Paciente</label>
+                    <input type="text" id="paciente-nome" placeholder="Ex: João da Silva" value="João da Silva">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="sexo">Sexo</label>
+                        <select id="sexo" required>
+                            <option value="">Selecione</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="feminino">Feminino</option>
+                        </select>
+                        <span id="error-sexo" class="error-message">Selecione o sexo</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="idade">Idade (anos)</label>
+                        <input type="number" id="idade" placeholder="Ex: 30" required>
+                        <span id="error-idade" class="error-message">Idade inválida</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="peso">Peso Atual (kg)</label>
+                        <input type="number" id="peso" step="0.1" placeholder="Ex: 80.5" required>
+                        <span id="error-peso" class="error-message">Peso inválido</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="altura">Altura (cm)</label>
+                        <input type="number" id="altura" placeholder="Ex: 175">
+                    </div>
+                </div>
+
+                <h3 style="font-size:0.9rem; margin-bottom:15px; color:var(--gordura-primary);">Medidas das Dobras Cutâneas (mm)</h3>
+                <div class="dobras-grid">
+                    <div class="form-group">
+                        <label for="peito">Peitoral</label>
+                        <input type="number" id="peito" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="axilar">Axilar Média</label>
+                        <input type="number" id="axilar" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="triceps">Tríceps</label>
+                        <input type="number" id="triceps" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subescapular">Subescapular</label>
+                        <input type="number" id="subescapular" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="abdomen">Abdominal</label>
+                        <input type="number" id="abdomen" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="suprailica">Supra-ilíaca</label>
+                        <input type="number" id="suprailica" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coxa">Coxa</label>
+                        <input type="number" id="coxa" step="0.1" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-gordura btn-calculate">
+                    <ion-icon name="calculator-outline"></ion-icon> Calcular Composição Corporal
+                </button>
+            </form>
+
+            <div id="result-area" class="result-area">
+                <div class="result-main">
+                    <span class="result-label">Gordura Corporal</span>
+                    <span id="result-percent" class="result-value">14.5<span class="result-unit">%</span></span>
+                    <span id="result-class" style="display:block; font-weight:700; margin-top:5px;">Faixa Ideal</span>
+                </div>
+
+                <div class="metrics-summary">
+                    <div class="metric-box">
+                        <span class="label">Σ7 Dobras</span>
+                        <span id="result-soma" class="value">95.0 <small>mm</small></span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="label">Densidade (BD)</span>
+                        <span id="result-bd" class="value">1.0654</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="label">Massa Gorda</span>
+                        <span id="result-kg-gorda" class="value">11.6 <small>kg</small></span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="label">Massa Magra</span>
+                        <span id="result-kg-magra" class="value">68.9 <small>kg</small></span>
+                    </div>
+                </div>
+
+                <div id="result-obs" class="interpretation">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <button id="btn-save" class="btn-gordura btn-save">
+                    <ion-icon name="cloud-upload-outline"></ion-icon> Salvar Avaliação no Prontuário
+                </button>
+            </div>
+            
+            <div class="nav-footer">
+                <a id="btn-voltar" href="perfil-paciente.html">
+                    <ion-icon name="arrow-back-outline" style="vertical-align: middle;"></ion-icon> Voltar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="calculadora-gordura.js"></script>
+</body>
+</html>

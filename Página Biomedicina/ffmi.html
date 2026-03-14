@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de FFMI | BioTools PRO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calculadora.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body class="calculator-page">
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo"><ion-icon name="fitness-outline" class="logo-icon"></ion-icon><span>BioTools</span></div>
+            <nav class="main-nav"><a href="index.html">Início</a></nav>
+        </div>
+    </header>
+
+    <main class="container calc-layout">
+        <section class="calc-tool-section">
+            <a href="index.html" class="back-link"><ion-icon name="arrow-back-outline"></ion-icon> Voltar</a>
+            <header class="calc-header">
+                <span class="calc-badge nutrition">Avaliação Esportiva</span>
+                <h1>Índice de Massa Livre de Gordura (FFMI)</h1>
+                <p>O FFMI é o indicador padrão-ouro para avaliar o desenvolvimento muscular absoluto em relação à estatura, muito usado no fisiculturismo natural.</p>
+            </header>
+
+            <div class="calc-box">
+                <div class="form-group">
+                    <label>Sexo</label>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="sexo" value="masculino" checked>
+                            <div class="radio-content">
+                                <ion-icon name="male-outline"></ion-icon> Masculino
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="sexo" value="feminino">
+                            <div class="radio-content">
+                                <ion-icon name="female-outline"></ion-icon> Feminino
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="peso">Peso (kg)</label>
+                        <input type="number" id="peso" placeholder="Ex: 80" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="gordura">Gordura Corporal (%)</label>
+                        <input type="number" id="gordura" placeholder="Ex: 12" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="altura">Altura (m)</label>
+                        <input type="number" id="altura" placeholder="Ex: 1.75" step="0.01">
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="calcularFFMI()">Calcular FFMI <ion-icon name="barbell-outline"></ion-icon></button>
+
+                <div id="resultado-ffmi" class="result-area hidden" style="margin-top:30px;">
+                    <div class="result-header">
+                        <h2>Resultado do Índice</h2>
+                    </div>
+                    <div class="result-card highlight-card">
+                        <div class="result-icon">
+                            <ion-icon name="trending-up-outline"></ion-icon>
+                        </div>
+                        <div class="result-data">
+                            <span class="result-label">FFMI Calculado</span>
+                            <span class="result-value" id="ffmi-val">0.0</span>
+                            <p class="result-desc" id="ffmi-desc"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="scientific-context">
+                <h2>Sobre o FFMI</h2>
+                <div class="context-block">
+                    <p>O <strong>Índice de Massa Livre de Gordura (FFMI)</strong> é uma ferramenta métrica utilizada para avaliar a quantidade de massa muscular de um indivíduo em proporção à sua altura. Diferente do IMC, o FFMI ignora a gordura corporal, focando exclusivamente na massa magra.</p>
+                    
+                    <h3>Contexto Científico</h3>
+                    <p>Baseado no estudo clássico de <strong>Kouri et al. (1995)</strong>, o índice ajuda a identificar o limite natural de desenvolvimento muscular:</p>
+                    <div class="formula-box">
+                        Massa Magra (kg) = Peso Total - (Peso Total x %BF)<br>
+                        FFMI = Massa Magra (kg) / Altura² (m)
+                    </div>
+                    
+                    <h4>Limites Naturais Sugeridos:</h4>
+                    <ul>
+                        <li><strong>Homens:</strong> Valores até 25 são considerados o teto para atletas naturais de elite.</li>
+                        <li><strong>Mulheres:</strong> Valores até 22 são considerados o teto para atletas naturais de elite.</li>
+                    </ul>
+                    <p>Valores significativamente acima destes limites geralmente estão associados a uma genética excepcional ou ao uso de recursos ergogênicos.</p>
+                </div>
+            </section>
+        </section>
+        <aside class="calc-sidebar"><div class="adsense-placeholder-vertical">Publicidade</div></aside>
+    </main>
+    <script src="ffmi.js"></script>
+</body>
+</html>

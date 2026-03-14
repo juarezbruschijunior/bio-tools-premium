@@ -1,0 +1,80 @@
+/* zonasfc.css */
+.card-hero-header {
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 25px rgba(28, 39, 76, 0.05);
+    background: white;
+}
+
+.card-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.calc-box {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+    border: 1px solid var(--border-color);
+}
+
+.zones-table-wrapper {
+    margin-top: 25px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.zones-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.zones-table th {
+    background: #f8fafc;
+    padding: 12px 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.zones-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.zones-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Zone Colors as requested */
+.zona-1 { border-left: 6px solid #bbf7d0; background-color: #f0fdf4; } /* Verde Claro */
+.zona-2 { border-left: 6px solid #22c55e; } /* Verde Médio */
+.zona-3 { border-left: 6px solid #eab308; } /* Amarelo */
+.zona-4 { border-left: 6px solid #f97316; } /* Laranja */
+.zona-5 { border-left: 6px solid #ef4444; } /* Vermelho */
+
+.intensity-badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #f1f5f9;
+}
+
+.fc-summary-card {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+@media (max-width: 600px) {
+    .zones-table th:nth-child(4),
+    .zones-table td:nth-child(4) {
+        display: none;
+    }
+}
