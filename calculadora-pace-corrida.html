@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Pace de Corrida e Planilha de Treino | BioTools</title>
+    <meta name="description" content="Calcule seu pace de corrida, projete tempos de prova e otimize sua nutrição esportiva para performance. Planilha gratuita e cálculos baseados em VDOT.">
+    <meta name="keywords" content="calculadora pace, planilha de corrida, calcular pace, vdot, vo2 máximo, zonas de treino, corrida de rua, bio-tools">
+    <meta name="author" content="Juarez Bruschi Junior">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Schema.org Markup for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de Pace de Corrida",
+      "operatingSystem": "All",
+      "applicationCategory": "HealthApplication",
+      "description": "Calculadora para planejamento de ritmos de corrida e zonas fisiológicas de treinamento.",
+      "author": {
+        "@type": "Person",
+        "name": "Juarez Bruschi Junior"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calculadora.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .pace-card {
+            background: linear-gradient(135deg, rgba(255, 87, 51, 0.05) 0%, rgba(255, 87, 51, 0.1) 100%);
+            border-color: rgba(255, 87, 51, 0.3);
+        }
+        .pace-icon {
+            background-color: var(--accent);
+            color: white;
+        }
+        .time-inputs {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .time-inputs input {
+            width: 80px;
+            text-align: center;
+        }
+        .time-inputs span {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+    </style>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3241373482970085" crossorigin="anonymous"></script>
+</head>
+<body class="calculator-page">
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <ion-icon name="fitness-outline" class="logo-icon"></ion-icon>
+                <span>BioTools</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Início</a>
+                <a href="#" class="active">Calculadoras</a>
+                <a href="#">Sobre</a>
+            </nav>
+            <a href="index.html" class="back-link"><ion-icon name="arrow-back-outline"></ion-icon> Voltar</a>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="container calc-layout">
+        
+        <!-- Left Column: The Calculator Tool -->
+        <section class="calc-tool-section">
+            <div class="calc-header">
+                <div class="calc-badge" style="background-color: var(--accent); color: white;">Performance Esportiva</div>
+                <h1>Calculadora de Pace e Zonas de Treinamento</h1>
+                <p>O <strong>Teste de Predição de 3 km</strong> é o "padrão-ouro" prático para definir os tempos de treino corretamente. Insira seu tempo máximo no teste de 3km ou em uma prova recente para projetar sua planilha de treinos profissional.</p>
+            </div>
+
+            <div class="calc-box">
+                <form id="pace-form" class="calc-form">
+                    
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: span 3;">
+                            <label>Tempo realizado no Teste Máximo (Ou Prova) *</label>
+                            <div class="time-inputs">
+                                <input type="number" id="tempo-min" required min="8" max="400" placeholder="Min">
+                                <span>:</span>
+                                <input type="number" id="tempo-seg" required min="0" max="59" placeholder="Seg">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="distancia">Qual foi a distância dessa corrida/teste? *</label>
+                        <select id="distancia" name="distancia">
+                            <option value="3">Teste de Predição de 3 km (Padrão Recomendado)</option>
+                            <option value="5">Prova de 5 km</option>
+                            <option value="10">Prova de 10 km</option>
+                            <option value="21.1">Meia Maratona (21.1 km)</option>
+                            <option value="42.2">Maratona Completa (42.2 km)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="objetivo">Para qual Distância Alvo você quer gerar a Planilha? *</label>
+                        <select id="objetivo" name="objetivo">
+                            <option value="5">Quero treinar para 5 km</option>
+                            <option value="10">Quero treinar para 10 km</option>
+                            <option value="21.1">Quero treinar para 21 km (Meia Maratona)</option>
+                            <option value="42.2">Quero treinar para 42 km (Maratona)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary calc-submit" style="background: linear-gradient(135deg, var(--accent) 0%, #ff785a 100%);">
+                        <ion-icon name="stopwatch"></ion-icon> Gerar Planilha de Paces
+                    </button>
+                </form>
+
+                <!-- Results Area -->
+                <div id="calc-result" class="calc-result hidden">
+                    <div class="result-header">
+                        <h2>Sua Planilha de Ritmos (Zonas Fisiológicas)</h2>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Projeções baseadas no modelo matemático de Cameron e Riegel.</p>
+                    </div>
+                    
+                    <div class="result-cards">
+                        <div class="result-card pace-card">
+                            <div class="result-icon pace-icon"><ion-icon name="flag"></ion-icon></div>
+                            <div class="result-data">
+                                <span class="result-label">Pace Alvo (Prova <span id="label-prova"></span>)</span>
+                                <span class="result-value" id="res-pace-prova">--:-- <small>min/km</small></span>
+                                <span class="result-desc">O ritmo exato que você deve manter no dia da sua prova alvo.</span>
+                            </div>
+                        </div>
+
+                        <div class="result-card highlight-card">
+                            <div class="result-icon"><ion-icon name="timer"></ion-icon></div>
+                            <div class="result-data">
+                                <span class="result-label">Tempo Final Estimado</span>
+                                <span class="result-value" id="res-tempo-prova">--:--:--</span>
+                                <span class="result-desc">Previsão baseada no seu VDOT / limiar anaeróbico atual.</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Training Zones Specific Requirements -->
+                    <div class="result-macros" style="margin-top: 20px;">
+                        <h3 style="color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 25px;">Metodologia de Treinos ("O Segredo da Evolução")</h3>
+                        
+                        <div class="context-block" style="margin-bottom: 25px; background: #fff5f5; border-left: 4px solid var(--accent); padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #c53030; margin-top:0; font-family: 'Outfit', sans-serif;">Por que não devo correr sempre no mesmo ritmo?</h4>
+                            <p style="color: #742a2a; font-size: 0.9rem; margin-bottom:0;">
+                                O segredo da evolução está na variação de estímulos (Zonas). Correr sempre no meio termo ("junk miles") estagna o VO2 Máximo e não queima a gordura de forma seletiva. Para montar uma planilha profissional, você precisa alternar <strong>Rodagens (Base), Tiros (Velocidade) e Longões (Resistência)</strong>.
+                            </p>
+                        </div>
+
+                        <h4>Zonas Preditivas para o SEU Nível Atual:</h4>
+                        <div class="macro-bars">
+                            
+                            <!-- Rodagem -->
+                            <div class="macro-bar" style="border-left-color: #3b82f6; flex-direction: column; align-items: flex-start;">
+                                <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 8px;">
+                                    <span class="macro-name" style="color: #1e40af;"><ion-icon name="walk"></ion-icon> 1. Rodagem ou Treino Contínuo (Easy Run)</span>
+                                    <span class="macro-val" id="pace-rodagem" style="color: #1e40af;">--:-- / km</span>
+                                </div>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin:0;"><strong>Objetivo:</strong> O "feijão com arroz". Treino confortável, onde é possível conversar. Desenvolve a base aeróbica, fortalece articulações e queima gordura na Zona 2.</p>
+                                <p style="font-size: 0.85rem; color: #1e40af; margin-top: 5px;"><strong>Distância Sugerida:</strong> <span id="dist-rodagem">--</span> km</p>
+                            </div>
+
+                            <!-- Intercalados (Tiros) -->
+                            <div class="macro-bar" style="border-left-color: #ef4444; flex-direction: column; align-items: flex-start;">
+                                <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 8px;">
+                                    <span class="macro-name" style="color: #b91c1c;"><ion-icon name="flash"></ion-icon> 2. Treino de Intervalos (Tiros)</span>
+                                    <div style="text-align: right;">
+                                        <span class="macro-val" style="color: #b91c1c; display: block;">Z4/Z5 (VO2 Máx)</span>
+                                        <small style="color: #ef4444; font-weight: 600;">Volume Total: <span id="vol-tiros">--</span> km</small>
+                                    </div>
+                                </div>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0 0 12px 0;"><strong>Objetivo:</strong> Alta intensidade intercalada com descaso. Aumenta a velocidade máxima e a tolerância ao lactato.</p>
+                                
+                                <div style="width: 100%; background: white; padding: 10px; border-radius: 6px; border: 1px dashed #fca5a5; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.9rem;">
+                                    <div>⚡ <strong id="qtd-200" style="color:var(--accent);">--x</strong> <strong>200m:</strong> <span id="tiro-200" style="font-weight:700;">--s</span> <br><small>Pausa: <span id="pausa-200">--s</span></small></div>
+                                    <div>⚡ <strong id="qtd-400" style="color:var(--accent);">--x</strong> <strong>400m:</strong> <span id="tiro-400" style="font-weight:700;">--s</span> <br><small>Pausa: <span id="pausa-400">--s</span></small></div>
+                                    <div>⚡ <strong id="qtd-800" style="color:var(--accent);">--x</strong> <strong>800m:</strong> <span id="tiro-800" style="font-weight:700;">--s</span> <br><small>Pausa: <span id="pausa-800">--s</span></small></div>
+                                    <div>⚡ <strong id="qtd-1000" style="color:var(--accent);">--x</strong> <strong>1.000m:</strong> <span id="tiro-1000" style="font-weight:700;">--:--</span> <br><small>Pausa: <span id="pausa-1000">--s</span></small></div>
+                                </div>
+                            </div>
+
+                            <!-- Tempo Run -->
+                            <div class="macro-bar" style="border-left-color: #f59e0b; flex-direction: column; align-items: flex-start;">
+                                <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 8px;">
+                                    <span class="macro-name" style="color: #b45309;"><ion-icon name="speedometer"></ion-icon> 3. Treino de Ritmo (Tempo Run)</span>
+                                    <span class="macro-val" id="pace-tempo" style="color: #b45309;">--:-- / km</span>
+                                </div>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin:0;"><strong>Objetivo:</strong> Corrida "confortavelmente difícil" (Zona 3). Melhora o limiar de lactato. Ajuda a correr rápido por mais tempo sem cansar (ex: 30 minutos contínuos).</p>
+                                <p style="font-size: 0.85rem; color: #b45309; margin-top: 5px;"><strong>Distância Sugerida:</strong> <span id="dist-tempo">--</span> km</p>
+                            </div>
+
+                            <!-- Longão -->
+                            <div class="macro-bar" style="border-left-color: #8b5cf6; flex-direction: column; align-items: flex-start;">
+                                <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 8px;">
+                                    <span class="macro-name" style="color: #5b21b6;"><ion-icon name="map"></ion-icon> 5. Longão (Long Run)</span>
+                                    <span class="macro-val" id="pace-longo" style="color: #5b21b6;">--:-- / km</span>
+                                </div>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin:0;"><strong>Objetivo:</strong> Resistência muscular e mental. Ritmo LENTO. É o treino do final de semana (Volume) que constrói a musculatura para as grandes distâncias.</p>
+                                <p style="font-size: 0.85rem; color: #5b21b6; margin-top: 5px;"><strong>Distância Sugerida:</strong> <span id="dist-longo">--</span> km</p>
+                            </div>
+
+                            <!-- Outros Citados -->
+                            <div style="padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); margin-top: 15px;">
+                                <h4 style="margin-top:0; font-size: 0.95rem; margin-bottom: 10px;">Outras Ferramentas da Planilha:</h4>
+                                <ul style="font-size: 0.85rem; color: var(--text-muted); padding-left: 20px;">
+                                    <li style="margin-bottom: 8px;"><strong>4. Fartlek ("Brincar com a velocidade"):</strong> Mudança de ritmo aleatória sem o rigidez do cronômetro. Ex: Dar um tiro até o poste, trotar até o semáforo. Adapta o corpo a provas dinâmicas.</li>
+                                    <li><strong>6. Treino de Regeneração (Recovery):</strong> Muito curto e leve (Mais lento que a rodagem normal). Feito no dia seguinte de um treino forte apenas para ativar a circulação, sem gerar cansaço.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Pace Improvement Objective -->
+                            <div id="obj-melhora" style="padding: 15px; border-radius: 8px; background: #eef2ff; border: 1px solid #c7d2fe; margin-top: 15px; display: none;">
+                                <h4 style="margin-top:0; font-size: 0.95rem; margin-bottom: 10px; color: #3730a3;"><ion-icon name="trending-up-outline"></ion-icon> Objetivo de Evolução</h4>
+                                <p id="texto-melhora" style="font-size: 0.85rem; color: #4338ca; margin:0; line-height: 1.5;"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Infographic Summary Card -->
+                    <div class="infographic-card">
+                        <div class="info-header">
+                            <div class="info-brand">BioTools</div>
+                            <div class="info-badge">Corrida & Performance</div>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-val" id="info-pace">--</span>
+                                <span class="info-label">Pace (min/km)</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-val" id="info-speed">--</span>
+                                <span class="info-label">Velocidade (km/h)</span>
+                            </div>
+                        </div>
+                        <div class="info-footer">
+                            Meta: <span id="info-run-goal">Fisiologia do Exercício</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Sharing Section -->
+                    <div class="share-container">
+                        <span class="share-label">Compartilhar meu resultado:</span>
+                        <div class="share-buttons">
+                            <button type="button" onclick="sharePage('whatsapp')" class="share-btn whatsapp">
+                                <ion-icon name="logo-whatsapp"></ion-icon> WhatsApp
+                            </button>
+                            <button type="button" onclick="sharePage('instagram')" class="share-btn instagram">
+                                <ion-icon name="logo-instagram"></ion-icon> Instagram
+                            </button>
+                            <button type="button" onclick="sharePage('facebook')" class="share-btn facebook">
+                                <ion-icon name="logo-facebook"></ion-icon> Facebook
+                            </button>
+                            <button type="button" onclick="sharePage('linkedin')" class="share-btn linkedin">
+                                <ion-icon name="logo-linkedin"></ion-icon> LinkedIn
+                            </button>
+                            <button type="button" onclick="sharePage('native')" class="share-btn native" title="Mais opções">
+                                <ion-icon name="share-social-outline"></ion-icon> Copiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btn-recalc" class="btn-secondary" style="margin-top: 25px;">Recalcular Prova</button>
+                </div>
+            </div>
+            
+            <!-- New LP Content: Visual Guide for Running Intensity -->
+            <div class="scientific-context" style="margin-bottom: 30px;">
+                <h2>Como controlar sua intensidade?</h2>
+                <p>Correr sempre no mesmo ritmo estagna sua evolução. Use o "Teste de Conversa" para validar suas zonas:</p>
+                <div class="step-guide">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <strong>Zona 2 (Leve)</strong>
+                        <p>Você consegue falar frases completas sem perder o fôlego. Base aeróbica.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <strong>Zona 3 (Moderada)</strong>
+                        <p>Consegue falar apenas palavras isoladas. Melhora o limiar de lactato.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <strong>Zona 4/5 (Forte)</strong>
+                        <p>Impossível falar. Treino de tiros para aumentar sua velocidade máxima.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scientific-context">
+                <h2>Metodologia Científica e Embasamento</h2>
+                
+                <div class="context-block">
+                    <h3>O Modelo VDOT de Jack Daniels</h3>
+                    <p>Esta calculadora utiliza os princípios da fisiologia do exercício moderna (VDOT), que cruza sua performance atual com a economia de corrida para projetar ritmos milimétricos de treino.</p>
+                </div>
+
+                <!-- New LP Content: VDOT Reference Table -->
+                <div class="context-block">
+                    <h3>Projeção de Performance por Nível (VDOT)</h3>
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nível do Corredor</th>
+                                    <th>VDOT Estimado</th>
+                                    <th>Tempo 5 km</th>
+                                    <th>Pace Médio</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Iniciante</td>
+                                    <td>30 - 35</td>
+                                    <td>30:40 - 27:00</td>
+                                    <td>6:08 - 5:24</td>
+                                </tr>
+                                <tr>
+                                    <td>Intermediário</td>
+                                    <td>40 - 45</td>
+                                    <td>24:08 - 21:50</td>
+                                    <td>4:50 - 4:22</td>
+                                </tr>
+                                <tr>
+                                    <td>Avançado</td>
+                                    <td>50 - 55</td>
+                                    <td>19:50 - 18:20</td>
+                                    <td>3:58 - 3:40</td>
+                                </tr>
+                                <tr>
+                                    <td>Elite Regional</td>
+                                    <td>60+</td>
+                                    <td>< 17:00</td>
+                                    <td>< 3:24</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- New LP Content: FAQ Section -->
+                <div class="faq-section">
+                    <h3>Dúvidas sobre Ritmos de Corrida</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">Por que devo correr devagar para ser rápido? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            É o paradoxo da corrida. Rodagens leves (Zona 2) aumentam o número de mitocôndrias e a capilarização muscular, permitindo que você suporte treinos intensos sem se lesionar por excesso de fadiga.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Qual a diferença entre Pace e Velocidade (km/h)? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Velocidade é a distância pelo tempo (ex: 10 km/h). Pace é o tempo por distância (ex: 6 min/km). Corredores usam Pace pois é mais fácil controlar o esforço a cada quilômetro marcado no GPS.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Como melhorar meu VO2 Máximo? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            A forma mais rápida é através de treinos intervalados (os famosos tiros). Exposições curtas a intensidades acima de 90% da sua frequência cardíaca máxima forçam o coração e os pulmões a ficarem mais eficientes.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="context-block caution-block" style="margin-top: 40px;">
+                    <ion-icon name="warning-outline"></ion-icon>
+                    <div>
+                        <strong>Aviso de Segurança:</strong>
+                        <p>Teste de performance máxima (como o de 3km) exige liberação médica cardíaca. Não realize esforços extremos se estiver sedentário há muito tempo.</p>
+                    </div>
+                </div>
+
+                <!-- New LP Content: Next Steps -->
+                <div style="margin-top: 50px; border-top: 1px solid var(--border-color); padding-top: 30px;">
+                    <h3>Ferramentas Complementares</h3>
+                    <div class="next-steps-grid">
+                        <a href="calculadora-hidratacao-esportiva.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="water-outline"></ion-icon></div>
+                            <div>
+                                <strong>Taxa de Sudorese</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Calcule quanta água repor após o regenerativo.</p>
+                            </div>
+                        </a>
+                        <a href="calculadora-macronutrientes-dieta.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="nutrition-outline"></ion-icon></div>
+                            <div>
+                                <strong>Macros para Atletas</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Ajuste o carboidrato para seus longões.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="clinical-dev">
+                    <div class="dev-avatar">
+                        <ion-icon name="medkit"></ion-icon>
+                    </div>
+                    <div class="dev-info">
+                        <strong>Desenvolvido com validação em Fisiologia por:</strong>
+                        <span>Juarez Bruschi Junior | Especialista Biomédico</span>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Right Column: AdSense Spacer -->
+        <aside class="calc-sidebar">
+            <div class="adsense-sticky">
+                <div class="ad-label">Publicidade (AdSense)</div>
+                <div class="adsense-placeholder ad-sidebar">
+                    Anúncio Vertical<br>Sidebar Fixa
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer calc-footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 BioTools. Todos os direitos reservados. <strong>Aviso:</strong> Para prescrição individualizada de treinos, o acompanhamento presencial de um Profissional de Educação Física e avaliação cardiológica prévia são mandatórios.</p>
+        </div>
+    </footer>
+
+    <!-- Global UI script -->
+    <script src="script-global.js"></script>
+    <!-- Logic Script -->
+    <script src="script-pace-corrida.js"></script>
+</body>
+</html>

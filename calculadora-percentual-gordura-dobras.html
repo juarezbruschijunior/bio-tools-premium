@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Percentual de Gordura Online (Dobras) | BioTools</title>
+    <meta name="description" content="Calcule seu percentual de gordura corporal (BF%) com precisão. Use o protocolo de Jackson & Pollock e receba sua classificação de nutrição esportiva.">
+    <meta name="keywords" content="calculadora percentual gordura, bf%, jackson pollock 3 dobras, dobras cutâneas, avaliação física, bio-tools">
+    <meta name="author" content="Juarez Bruschi Junior">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Schema.org Markup for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de Percentual de Gordura (Dobras)",
+      "operatingSystem": "All",
+      "applicationCategory": "HealthApplication",
+      "description": "Calculadora de composição corporal baseada no protocolo de Jackson & Pollock de 3 dobras cutâneas.",
+      "author": {
+        "@type": "Person",
+        "name": "Juarez Bruschi Junior"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calculadora.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        /* Specific tweaks for body fat fields */
+        .fold-input-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #f1f5f9;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .fold-input-group label {
+            margin-bottom: 0;
+            width: 140px;
+            flex-shrink: 0;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+        .fold-input-group input {
+            background-color: white;
+            border-color: #cbd5e1;
+            padding: 10px;
+        }
+    </style>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3241373482970085" crossorigin="anonymous"></script>
+</head>
+<body class="calculator-page">
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <ion-icon name="fitness-outline" class="logo-icon"></ion-icon>
+                <span>BioTools</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Início</a>
+                <a href="#" class="active">Calculadoras</a>
+                <a href="#">Sobre</a>
+            </nav>
+            <a href="index.html" class="back-link"><ion-icon name="arrow-back-outline"></ion-icon> Voltar</a>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="container calc-layout">
+        
+        <!-- Left Column: The Calculator Tool -->
+        <section class="calc-tool-section">
+            <div class="calc-header">
+                <div class="calc-badge sports">Avaliação Física e Desempenho</div>
+                <h1>Calculadora de Percentual de Gordura</h1>
+                <p>Avalie a composição corporal através do protocolo de aferição de dobras cutâneas (Jackson & Pollock de 3 Dobras).</p>
+            </div>
+
+            <div class="calc-box">
+                <form id="gordura-form" class="calc-form">
+                    
+                    <div class="form-group">
+                        <label>Sexo Biológico (Altera os locais de aferição) *</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="sexo" value="masculino" id="sexo-male" checked>
+                                <span class="radio-content">
+                                    <ion-icon name="male-outline"></ion-icon> Masculino
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="sexo" value="feminino" id="sexo-female">
+                                <span class="radio-content">
+                                    <ion-icon name="female-outline"></ion-icon> Feminino
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="idade">Idade (anos) *</label>
+                            <input type="number" id="idade" required min="18" max="90" placeholder="Ex: 28">
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label for="peso">Peso Atual (kg) *</label>
+                            <input type="number" step="0.1" id="peso" required min="40" max="250" placeholder="Ex: 82.5">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label>Medidas das Dobras Cutâneas em Milímetros (mm) *</label>
+                        <small class="form-help" style="margin-bottom: 16px;">Utilize um adipômetro científico (ex: Lange, Cescorf, Sanny).</small>
+                        
+                        <div class="fold-input-group">
+                            <label id="label-dobra1">Peitoral</label>
+                            <input type="number" step="0.1" id="dobra1" required min="1" max="100" placeholder="Medida (mm)">
+                        </div>
+                        
+                        <div class="fold-input-group">
+                            <label id="label-dobra2">Abdominal</label>
+                            <input type="number" step="0.1" id="dobra2" required min="1" max="100" placeholder="Medida (mm)">
+                        </div>
+                        
+                        <div class="fold-input-group">
+                            <label id="label-dobra3">Coxa</label>
+                            <input type="number" step="0.1" id="dobra3" required min="1" max="100" placeholder="Medida (mm)">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary calc-submit">
+                        <ion-icon name="analytics-outline"></ion-icon> Processar Composição Corporal
+                    </button>
+                </form>
+
+                <!-- Results Area -->
+                <div id="calc-result" class="calc-result hidden">
+                    <div class="result-header">
+                        <h2>Relatório de Avaliação Física</h2>
+                    </div>
+                    
+                    <div class="result-cards">
+                        <div class="result-card highlight-card">
+                            <div class="result-icon"><ion-icon name="water"></ion-icon></div>
+                            <div class="result-data">
+                                <span class="result-label">Percentual de Gordura (BF%)</span>
+                                <span class="result-value" id="res-bf">-- <small>%</small></span>
+                                <span class="result-desc">Equação de Siri (1961) baseada na Densidade Corporal.</span>
+                            </div>
+                        </div>
+
+                        <div class="result-card" style="background-color: white;">
+                            <div class="result-icon" style="background-color: #f1f5f9; color: var(--text-muted);"><ion-icon name="speedometer"></ion-icon></div>
+                            <div class="result-data">
+                                <span class="result-label">Classificação Física</span>
+                                <span class="result-value" id="res-classificacao" style="font-size: 1.4rem;">--</span>
+                                <span class="result-desc">Baseado nas tabelas do ACSM.</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mass Division -->
+                    <div class="result-macros">
+                        <h3>Distribuição de Massa (kg)</h3>
+                        <div class="macro-bars">
+                            <div class="macro-bar" style="border-left-color: var(--secondary);">
+                                <span class="macro-name">Massa Magra (Músculos, Ossos, Água)</span>
+                                <span class="macro-val" id="res-massamagra">-- kg</span>
+                            </div>
+                            <div class="macro-bar" style="border-left-color: #ef4444;">
+                                <span class="macro-name">Massa Gorda (Tecido Adiposo)</span>
+                                <span class="macro-val" id="res-massagorda">-- kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Infographic Summary Card -->
+                    <div class="infographic-card">
+                        <div class="info-header">
+                            <div class="info-brand">BioTools</div>
+                            <div class="info-badge">Avaliação Física</div>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-val" id="info-bf">--</span>
+                                <span class="info-label">% Gordura</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-val" style="font-size: 1.1rem; padding-top: 10px;" id="info-classic">--</span>
+                                <span class="info-label">Classificação</span>
+                            </div>
+                        </div>
+                        <div class="info-footer">
+                            Protocolo: Jackson & Pollock
+                        </div>
+                    </div>
+                    
+                    <!-- Sharing Section -->
+                    <div class="share-container">
+                        <span class="share-label">Compartilhar meu resultado:</span>
+                        <div class="share-buttons">
+                            <button type="button" onclick="sharePage('whatsapp')" class="share-btn whatsapp">
+                                <ion-icon name="logo-whatsapp"></ion-icon> WhatsApp
+                            </button>
+                            <button type="button" onclick="sharePage('instagram')" class="share-btn instagram">
+                                <ion-icon name="logo-instagram"></ion-icon> Instagram
+                            </button>
+                            <button type="button" onclick="sharePage('facebook')" class="share-btn facebook">
+                                <ion-icon name="logo-facebook"></ion-icon> Facebook
+                            </button>
+                            <button type="button" onclick="sharePage('linkedin')" class="share-btn linkedin">
+                                <ion-icon name="logo-linkedin"></ion-icon> LinkedIn
+                            </button>
+                            <button type="button" onclick="sharePage('native')" class="share-btn native" title="Mais opções">
+                                <ion-icon name="share-social-outline"></ion-icon> Copiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btn-recalc" class="btn-secondary" style="margin-top: 25px;">Refazer Avaliação</button>
+                </div>
+            </div>
+            
+            <!-- New LP Content: Visual Guide for Skinfolds -->
+            <div class="scientific-context" style="margin-bottom: 30px;">
+                <h2>Como medir corretamente as dobras?</h2>
+                <p>A precisão deste cálculo depende 100% da técnica de aferição. Siga estas diretrizes clínicas:</p>
+                <div class="step-guide">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <strong>Lado Direito</strong>
+                        <p>Todas as medidas devem ser feitas obrigatoriamente no lado direito do corpo.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <strong>Pinça e Pressão</strong>
+                        <p>Destaque a dobra com o polegar e indicador e aplique o adipômetro por 2 segundos.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <strong>Triplicata</strong>
+                        <p>Meça cada ponto 3 vezes e use a média para evitar erros de leitura.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scientific-context">
+                <h2>Metodologia Científica e Embasamento</h2>
+                
+                <div class="context-block">
+                    <h3>O Protocolo de Jackson & Pollock (3 Dobras)</h3>
+                    <p>Este método é o "padrão-ouro" da antropometria prática. Ele estima a densidade corporal total a partir de pontos estratégicos de acúmulo de gordura subcutânea, utilizando equações que corrigem a variação metabólica da idade.</p>
+                </div>
+
+                <!-- New LP Content: Classification Table -->
+                <div class="context-block">
+                    <h3>Classificação do Percentual de Gordura (Padrão ACSM)</h3>
+                    <p>Confira onde você se encaixa de acordo com a sua idade e gênero:</p>
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Classificação</th>
+                                    <th>Homens (20-39 anos)</th>
+                                    <th>Mulheres (20-39 anos)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Atleta / Excelente</td>
+                                    <td>8% - 12%</td>
+                                    <td>13% - 18%</td>
+                                </tr>
+                                <tr>
+                                    <td>Bom / Fitness</td>
+                                    <td>13% - 16%</td>
+                                    <td>19% - 22%</td>
+                                </tr>
+                                <tr>
+                                    <td>Média / Saudável</td>
+                                    <td>17% - 21%</td>
+                                    <td>23% - 27%</td>
+                                </tr>
+                                <tr>
+                                    <td>Sobrepeso</td>
+                                    <td>22% - 26%</td>
+                                    <td>28% - 32%</td>
+                                </tr>
+                                <tr>
+                                    <td>Obesidade</td>
+                                    <td>> 26%</td>
+                                    <td>> 32%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- New LP Content: FAQ Section -->
+                <div class="faq-section">
+                    <h3>Dúvidas Frequentes sobre BF%</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">Dobras ou Bioimpedância: qual é melhor? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            As dobras cutâneas medem a gordura real (subcutânea). A bioimpedância é muito sensível à hidratação (se você bebeu café ou está retido, o resultado muda). Para atletas, as dobras costumam ser mais precisas para acompanhar a evolução real da gordura.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Por que usar apenas 3 dobras? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            O protocolo de 3 dobras de Jackson & Pollock possui uma correlação de r=0.92 com o teste de 7 dobras, ou seja, a diferença é mínima (menos de 1%) para a maioria da população, sendo muito mais prático e rápido.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Com que frequência devo medir? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Mudanças reais na composição corporal levam tempo. O ideal é realizar uma nova avaliação a cada 30 ou 45 dias para notar mudanças significativas no tecido adiposo e ganho de massa magra.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="context-block caution-block" style="margin-top: 40px;">
+                    <ion-icon name="warning-outline"></ion-icon>
+                    <div>
+                        <strong>Indicação Clínica:</strong>
+                        <p>Este método é ideal para pessoas ativas. Para indivíduos com obesidade severa, as dobras podem ser difíceis de destacar, sendo indicado o uso do método da US Navy (circunferências) ou DEXA.</p>
+                    </div>
+                </div>
+
+                <!-- New LP Content: Next Steps -->
+                <div style="margin-top: 50px; border-top: 1px solid var(--border-color); padding-top: 30px;">
+                    <h3>Combine com estes Cálculos</h3>
+                    <div class="next-steps-grid">
+                        <a href="calculadora-taxa-metabolica-basal.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="flame-outline"></ion-icon></div>
+                            <div>
+                                <strong>Gasto Calórico (TMB)</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Descubra quanto seu corpo queima parado.</p>
+                            </div>
+                        </a>
+                        <a href="calculadora-carga-maxima-1rm.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="barbell-outline"></ion-icon></div>
+                            <div>
+                                <strong>Carga Máxima (1RM)</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Teste sua força real nos exercícios.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="clinical-dev">
+                    <div class="dev-avatar">
+                        <ion-icon name="medkit"></ion-icon>
+                    </div>
+                    <div class="dev-info">
+                        <strong>Desenvolvido com validação clínica por:</strong>
+                        <span>Juarez Bruschi Junior | Biomédico Especialista</span>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Right Column: AdSense Spacer -->
+        <aside class="calc-sidebar">
+            <div class="adsense-sticky">
+                <div class="ad-label">Publicidade (AdSense)</div>
+                <div class="adsense-placeholder ad-sidebar">
+                    Anúncio Vertical<br>Sidebar Fixa
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer calc-footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 BioTools. Todos os direitos reservados. <strong>Aviso Médico:</strong> O uso destas fórmulas não substitui o diagnóstico profissional.</p>
+        </div>
+    </footer>
+
+    <!-- Global UI script -->
+    <script src="script-global.js"></script>
+    <!-- Logic Script -->
+    <script src="script-percentual-gordura-dobras.js"></script>
+</body>
+</html>

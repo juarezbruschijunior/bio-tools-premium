@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora IMC Online Grátis | Resultado Imediato | BioTools</title>
+    <meta name="description" content="Calcule seu índice de massa corporal com a melhor calculadora IMC online. Diagnóstico imediato seguindo padrões oficiais da OMS para sua saúde.">
+    <meta name="keywords" content="calculadora imc, índice de massa corporal, classificação imc oms, tabela imc idosos, calcular peso ideal, bio-tools">
+    <meta name="author" content="Juarez Bruschi Junior">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Schema.org Markup for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de Índice de Massa Corporal (IMC)",
+      "operatingSystem": "All",
+      "applicationCategory": "HealthApplication",
+      "description": "Ferramenta clínica para cálculo do IMC com classificações específicas para adultos (OMS) e idosos (SBGG).",
+      "author": {
+        "@type": "Person",
+        "name": "Juarez Bruschi Junior"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calculadora.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .classificacao-imc {
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .bmi-scale {
+            display: flex;
+            width: 100%;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+        .bmi-scale div {
+            height: 100%;
+        }
+        .escala-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+    </style>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3241373482970085" crossorigin="anonymous"></script>
+</head>
+<body class="calculator-page">
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <ion-icon name="fitness-outline" class="logo-icon"></ion-icon>
+                <span>BioTools</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Início</a>
+                <a href="#" class="active">Calculadoras</a>
+                <a href="#">Sobre</a>
+            </nav>
+            <a href="index.html" class="back-link"><ion-icon name="arrow-back-outline"></ion-icon> Voltar</a>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="container calc-layout">
+        
+        <!-- Left Column: The Calculator Tool -->
+        <section class="calc-tool-section">
+            <div class="calc-header">
+                <div class="calc-badge nutrition">Risco Cardiometabólico</div>
+                <h1>Calculadora de Índice de Massa Corporal (IMC)</h1>
+                <p>Avalie o estado nutricional e o risco de doenças associadas ao peso utilizando as diretrizes globais da Organização Mundial da Saúde (OMS), corrigidas para Terceira Idade (SBGG).</p>
+            </div>
+
+            <div class="calc-box">
+                <form id="imc-form" class="calc-form">
+                    
+                    <div class="form-group">
+                        <label>Sexo Biológico *</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="sexo" value="masculino" checked>
+                                <span class="radio-content">
+                                    <ion-icon name="male-outline"></ion-icon> Masculino
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="sexo" value="feminino">
+                                <span class="radio-content">
+                                    <ion-icon name="female-outline"></ion-icon> Feminino
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="idade">Idade (anos) *</label>
+                            <input type="number" id="idade" required min="18" max="120" placeholder="Ex: 35">
+                        </div>
+                        <div class="form-group">
+                            <label for="peso">Peso (kg) *</label>
+                            <input type="number" step="0.1" id="peso" required min="30" max="300" placeholder="Ex: 75">
+                        </div>
+                        <div class="form-group">
+                            <label for="altura">Altura (cm) *</label>
+                            <input type="number" id="altura" required min="100" max="250" placeholder="Ex: 175">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary calc-submit">
+                        <ion-icon name="pulse-outline"></ion-icon> Avaliar Risco Clínico
+                    </button>
+                </form>
+
+                <!-- Results Area -->
+                <div id="calc-result" class="calc-result hidden">
+                    <div class="result-header">
+                        <h2>Diagnóstico Nutricional Preditivo</h2>
+                    </div>
+                    
+                    <div class="result-cards" style="grid-template-columns: 1fr;">
+                        <div class="result-card highlight-card" style="justify-content: center; text-align: center;">
+                            <div class="result-data">
+                                <span class="result-label">Seu Índice (kg/m²)</span>
+                                <span class="result-value" id="res-imc" style="font-size: 3rem;">--</span>
+                                <div id="res-classificacao" class="classificacao-imc">--</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Clinical Targets -->
+                    <div class="result-macros" style="margin-top: 25px;">
+                        <h3>Parâmetros de Saúde</h3>
+                        
+                        <div class="macro-bars">
+                            <div class="macro-bar" style="border-left-color: #3b82f6;">
+                                <span class="macro-name">Peso Ideal Mínimo (Eutrofia)</span>
+                                <span class="macro-val" id="res-peso-min">-- kg</span>
+                            </div>
+                            <div class="macro-bar" style="border-left-color: #10b981;">
+                                <span class="macro-name">Peso Ideal Máximo (Eutrofia)</span>
+                                <span class="macro-val" id="res-peso-max">-- kg</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 25px;">
+                            <h4 style="margin-bottom: 5px; font-size: 0.9rem; color: var(--text-main);">Guia Visual (OMS)</h4>
+                            <div class="bmi-scale">
+                                <div style="width: 18.5%; background-color: #60a5fa;" title="Abaixo do peso"></div>
+                                <div style="width: 6.5%; background-color: #10b981;" title="Peso normal"></div>
+                                <div style="width: 5%; background-color: #f59e0b;" title="Sobrepeso"></div>
+                                <div style="width: 5%; background-color: #f97316;" title="Obesidade Grau I"></div>
+                                <div style="width: 5%; background-color: #ef4444;" title="Obesidade Grau II"></div>
+                                <div style="width: 60%; background-color: #7f1d1d;" title="Obesidade Mórbida Grau III"></div>
+                            </div>
+                            <div class="escala-labels">
+                                <span>Menor que 18.5</span>
+                                <span>18.5 a 24.9</span>
+                                <span>25 a 29.9</span>
+                                <span>30 a 34.9</span>
+                                <span>35 a 39.9</span>
+                                <span>Mais de 40</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Infographic Summary Card -->
+                    <div class="infographic-card">
+                        <div class="info-header">
+                            <div class="info-brand">BioTools</div>
+                            <div class="info-badge">Resultado IMC</div>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-val" id="info-imc">--</span>
+                                <span class="info-label">Índice IMC</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-val" style="font-size: 1.1rem; padding-top: 10px;" id="info-status">--</span>
+                                <span class="info-label">Classificação</span>
+                            </div>
+                        </div>
+                        <div class="info-footer">
+                            Referência: Organização Mundial da Saúde (OMS)
+                        </div>
+                    </div>
+                    
+                    <!-- Sharing Section -->
+                    <div class="share-container">
+                        <span class="share-label">Compartilhar meu resultado:</span>
+                        <div class="share-buttons">
+                            <button type="button" onclick="sharePage('whatsapp')" class="share-btn whatsapp">
+                                <ion-icon name="logo-whatsapp"></ion-icon> WhatsApp
+                            </button>
+                            <button type="button" onclick="sharePage('instagram')" class="share-btn instagram">
+                                <ion-icon name="logo-instagram"></ion-icon> Instagram
+                            </button>
+                            <button type="button" onclick="sharePage('facebook')" class="share-btn facebook">
+                                <ion-icon name="logo-facebook"></ion-icon> Facebook
+                            </button>
+                            <button type="button" onclick="sharePage('linkedin')" class="share-btn linkedin">
+                                <ion-icon name="logo-linkedin"></ion-icon> LinkedIn
+                            </button>
+                            <button type="button" onclick="sharePage('native')" class="share-btn native" title="Mais opções">
+                                <ion-icon name="share-social-outline"></ion-icon> Copiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btn-recalc" class="btn-secondary" style="margin-top: 25px;">Nova Avaliação</button>
+                </div>
+            </div>
+            
+            <!-- New LP Content: Visual Guide for IMC -->
+            <div class="scientific-context" style="margin-bottom: 30px;">
+                <h2>Como interpretar seu IMC?</h2>
+                <p>O IMC é uma bússola inicial para sua saúde. Entenda como cada faixa impacta seu organismo:</p>
+                <div class="step-guide">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <strong>Normal (Eutrofia)</strong>
+                        <p>Peso equilibrado. Menor risco para doenças como diabetes e hipertensão.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <strong>Sobrepeso</strong>
+                        <p>Acendimento do sinal de alerta. Início de sobrecarga nas articulações e sistema circulatório.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <strong>Obesidade</strong>
+                        <p>Risco elevado. Necessidade de acompanhamento profissional para reduzir inflamação sistêmica.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scientific-context">
+                <h2>Metodologia Científica e Embasamento</h2>
+                
+                <div class="context-block">
+                    <h3>O Racional Epidemiológico do IMC</h3>
+                    <p>O Índice de Massa Corporal (IMC) é o padrão internacional adotado pela OMS para diagnóstico do estado nutricional. É calculado dividindo o peso (kg) pelo quadrado da altura (m).</p>
+                </div>
+
+                <!-- New LP Content: Double Classification Table (Adult vs Elderly) -->
+                <div class="context-block">
+                    <h3>Tabelas de Classificação (Adulto vs. Idoso)</h3>
+                    <p>Note que os valores mudam para pessoas com mais de 60 anos, priorizando a proteção contra a fragilidade:</p>
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Classificação</th>
+                                    <th>Adultos (OMS)</th>
+                                    <th>Idosos (SBGG)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Abaixo do Peso</td>
+                                    <td>< 18.5</td>
+                                    <td>< 22.0</td>
+                                </tr>
+                                <tr>
+                                    <td>Peso Normal</td>
+                                    <td>18.5 - 24.9</td>
+                                    <td>22.0 - 27.0</td>
+                                </tr>
+                                <tr>
+                                    <td>Sobrepeso</td>
+                                    <td>25.0 - 29.9</td>
+                                    <td>> 27.0</td>
+                                </tr>
+                                <tr>
+                                    <td>Obesidade I</td>
+                                    <td>30.0 - 34.9</td>
+                                    <td>---</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- New LP Content: FAQ Section -->
+                <div class="faq-section">
+                    <h3>Perguntas Frequentes sobre IMC</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">O IMC funciona para quem faz musculação? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Não totalmente. Se você possui muita massa muscular, seu peso será alto, mas não por gordura. O IMC pode te classificar como "Sobrepeso" erroneamente. Nesses casos, prefira a nossa Calculadora de Percentual de Gordura.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Por que o IMC é diferente para idosos? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Idosos precisam de uma reserva maior de tecido adiposo para proteção óssea e metabólica. Um IMC muito baixo na terceira idade está associado a maior risco de quedas, fraturas e mortalidade por infecções.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">O que é a "Gordura Visceral"? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            É a gordura que fica entre os órgãos. O IMC não diferencia a gordura visceral da subcutânea. Se seu IMC está alto, é recomendável medir também a circunferência abdominal para avaliar o risco cardíaco.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="context-block caution-block" style="margin-top: 40px;">
+                    <ion-icon name="warning-outline"></ion-icon>
+                    <div>
+                        <strong>Nota de Especialista:</strong>
+                        <p>O IMC é um indicador de saúde populacional. Para uma análise individual profunda, ele deve ser combinado com exames laboratoriais de glicemia, colesterol e avaliação de gordura corporal.</p>
+                    </div>
+                </div>
+
+                <!-- New LP Content: Next Steps -->
+                <div style="margin-top: 50px; border-top: 1px solid var(--border-color); padding-top: 30px;">
+                    <h3>Próximo Passo Recomendado</h3>
+                    <div class="next-steps-grid">
+                        <a href="calculadora-percentual-gordura-dobras.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="body-outline"></ion-icon></div>
+                            <div>
+                                <strong>Percentual de Gordura</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Descubra quanto do seu peso é músculo.</p>
+                            </div>
+                        </a>
+                        <a href="calculadora-taxa-metabolica-basal.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="flame-outline"></ion-icon></div>
+                            <div>
+                                <strong>Gasto Calórico (TMB)</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Saiba quantas calorias você queima.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="clinical-dev">
+                    <div class="dev-avatar">
+                        <ion-icon name="medkit"></ion-icon>
+                    </div>
+                    <div class="dev-info">
+                        <strong>Desenvolvido e Auditado por:</strong>
+                        <span>Juarez Bruschi Junior | Especialista Biomédico</span>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Right Column: AdSense Spacer -->
+        <aside class="calc-sidebar">
+            <div class="adsense-sticky">
+                <div class="ad-label">Publicidade (AdSense)</div>
+                <div class="adsense-placeholder ad-sidebar">
+                    Anúncio Vertical<br>Sidebar Fixa
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer calc-footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 BioTools. Todos os direitos reservados. <strong>Aviso Médico:</strong> O IMC é uma métrica de triagem inicial. Um diagnóstico assertivo requer consulta médica.</p>
+        </div>
+    </footer>
+
+    <!-- Global UI script -->
+    <script src="script-global.js"></script>
+    <!-- Logic Script -->
+    <script src="script-indice-massa-corporal.js"></script>
+</body>
+</html>

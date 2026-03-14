@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioTools | Ferramentas Clínicas e Esportivas Gratuitas</title>
+    <meta name="description" content="Portal completo de nutrição esportiva. Use nossas ferramentas para calcular TMB, GET, IMC online e planejar sua evolução com precisão clínica.">
+    <meta name="keywords" content="calculadora tmb, calculadora macros, descobrir bf, % de gordura escolar, calculadora 1rm máxima, pace de corrida, vo2 max corrida, biomedicina estética, juarez bruschi junior">
+    <meta name="author" content="Juarez Bruschi Junior">
+    <meta name="robots" content="index, follow">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Ionicons for the interface -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3241373482970085" crossorigin="anonymous"></script>
+
+
+    <!-- Schema FAQPage for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "As calculadoras do BioTools são precisas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, todas as ferramentas utilizam fórmulas validadas cientificamente, como Harris-Benedict e Mifflin-St Jeor. Para garantir o melhor resultado, siga nossos guias passo a passo em cada calculadora."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual a diferença entre TMB e Gasto Energético Total (GET)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A TMB é o que você queima em repouso absoluto. O GET inclui seu nível de atividade física. Você pode calcular ambos agora na nossa Calculadora de Taxa Metabólica Basal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso usar os resultados para prescrever dietas profissionalmente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As calculadoras são excelentes ferramentas de apoio, mas a validação por um Nutricionista ou Médico é indispensável para condutas clínicas. Explore nossos guias de saúde para aprofundar seu conhecimento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O BioTools é gratuito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, o acesso básico a todas as calculadoras e artigos é gratuito. Oferecemos ferramentas de alta precisão sem custo para apoiar profissionais e entusiastas da saúde."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quem é o responsável técnico pelo portal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O portal é dirigido pelo Dr. Juarez Bruschi Junior, especialista em Biomedicina com larga experiência em análises clínicas. Conheça mais sobre sua trajetória na seção Sobre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funciona a calculadora de IMC do BioTools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Com base nos dados de peso e altura, nosso algoritmo classifica o resultado segundo as tabelas da Organização Mundial da Saúde (OMS), adaptadas para diferentes faixas etárias."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que é taxa metabólica basal e por que é importante?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A TMB é o mínimo de energia que seu corpo gasta para sobreviver. Conhecê-la é fundamental para ajustar sua ingestão calórica, seja para emagrecer ou ganhar massa muscular."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso usar as calculadoras para acompanhar minha evolução no treino?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Com certeza! Ao medir periodicamente seu percentual de gordura e sua força máxima (1RM), você consegue visualizar se sua composição corporal e desempenho estão evoluindo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O BioTools substitui acompanhamento médico ou nutricional?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De forma alguma. Nossas ferramentas são de triagem e apoio. Todo planejamento clínico deve ser realizado ou validado por profissionais de saúde registrados."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais fórmulas científicas são usadas nas calculadoras?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Utilizamos Harris-Benedict, Mifflin-St Jeor, Jackson-Pollock, Siri, e as fórmulas de Pace de Corrida e Carga Máxima (1RM) mais respeitadas na fisiologia do exercício."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Existe suporte para dúvidas sobre os cálculos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, oferecemos suporte consultivo. Caso tenha dúvidas técnicas sobre como as fórmulas foram aplicadas, você pode entrar em contato conosco para esclarecimentos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O BioTools funciona em celular e tablet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, o site foi projetado com tecnologia responsiva de última geração, garantindo que todas as calculadoras e guias funcionem perfeitamente em qualquer dispositivo móvel."
+          }
+        },
+
+        {
+          "@type": "Question",
+          "name": "As calculadoras são indicadas para atletas e pessoas comuns?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Nossos algoritmos possuem escalas de classificação diferenciadas que atendem desde o indivíduo sedentário até o atleta de alto rendimento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O site é seguro para inserir meus dados pessoais?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Totalmente. O processamento dos dados é feito de forma segura e não armazenamos informações sensíveis sem o seu consentimento explícito. Sua privacidade é nossa prioridade."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <ion-icon name="fitness-outline" class="logo-icon"></ion-icon>
+                <span>BioTools</span>
+            </div>
+            
+            <div class="search-bar">
+                <ion-icon name="search-outline"></ion-icon>
+                <input type="text" placeholder="Buscar calculadora (ex: TMB, 1RM)...">
+            </div>
+
+            <nav class="main-nav">
+                <a href="#" class="active" onclick="window.scrollTo(0,0); return false;">Início</a>
+                <a href="#calculadoras" onclick="activateFilter('nutrition')">Nutrição</a>
+                <a href="#calculadoras" onclick="activateFilter('sports')">Esportiva</a>
+                <a href="#faq">FAQ</a>
+                <a href="#sobre">Sobre</a>
+
+            </nav>
+
+            <button class="mobile-menu-btn">
+                <ion-icon name="menu-outline"></ion-icon>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="badge">Ferramentas para Profissionais da Saúde</span>
+            <h1>Precisão Clínica <br>para <span>Nutrição & Esporte</span></h1>
+            <p>Acelere suas avaliações físicas e planejamento dietético com calculadoras validadas cientificamente e de fácil acesso na sua prática profissional.</p>
+            <div class="hero-author">
+                <svg class="biomed-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M8 7C8 7 10 9 12 9C14 9 16 7 16 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M8 17C8 17 10 15 12 15C14 15 16 17 16 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M8 12C8 12 10 10 12 10C14 10 16 12 16 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M8 12C8 12 10 14 12 14C14 14 16 12 16 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <span>Desenvolvido pelo <strong>Dr. Juarez Bruschi Junior</strong> – Especialista em Biomedicina Clínica</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- AdSense Space - Top -->
+    <div class="container adsense-container">
+        <div class="ad-label">Espaço para Publicidade (AdSense)</div>
+        <div class="adsense-placeholder">Banner Horizontal Superior</div>
+    </div>
+
+    <!-- Calculators Grid Section -->
+    <section class="calculators-section" id="calculadoras">
+        <div class="container">
+            <div class="section-header">
+                <h2>Mais Acessadas</h2>
+                <div class="filters" id="btn-filters">
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="nutrition">Nutrição Clínica</button>
+                    <button class="filter-btn" data-filter="sports">Performance & Esporte</button>
+                </div>
+            </div>
+
+            <div class="grid-small">
+                
+                <!-- Card 1 -->
+                <a href="calculadora-taxa-metabolica-basal.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80&fm=webp" alt="Nutrição - TMB" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag nutrition">Nutrição</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Taxa Metabólica Basal (TMB)</h3>
+                        <p>Calcule calorias em repouso com fórmulas validadas como Harris-Benedict.</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="calculadora-percentual-gordura-dobras.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80&fm=webp" alt="Adipômetro Avaliação" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag sports">Avaliação</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>% Gordura (Dobras)</h3>
+                        <p>Protocolos Jackson & Pollock para composição corporal precisa.</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="calculadora-carga-maxima-1rm.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80&fm=webp" alt="Força Musculação 1RM" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag sports">Força</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Carga 1RM Máxima</h3>
+                        <p>Estime seu potencial de força máxima para treinos de hipertrofia.</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="calculadora-macronutrientes-dieta.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80&fm=webp" alt="Macros e Dieta" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag nutrition">Macros</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Macros da Dieta</h3>
+                        <p>Distribuição de Proteínas, Carbos e Gorduras por objetivo.</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+                <!-- Card 5 -->
+                <a href="calculadora-hidratacao-esportiva.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="thumb-hidratacao.png" alt="Hidratação Esportiva" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag sports">Esporte</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Hidratação Esportiva</h3>
+                        <p>Saiba quanto de água repor baseada na sua taxa de suor.</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+                <!-- Card 6 -->
+                <a href="calculadora-pace-corrida.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80&fm=webp" alt="Corrida Pace" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag sports">Corrida</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Planilha de Pace</h3>
+                        <p>Defina ritmos de prova e treinos intervalados (VO2 máx).</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+                <!-- Card 7 -->
+                <a href="calculadora-indice-massa-corporal.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1522845015757-50bce044e5da?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80&fm=webp" alt="Balança IMC" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag nutrition">Saúde</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Calculadora de IMC</h3>
+                        <p>Classificação do estado nutricional segundo diretrizes OMS.</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+                <!-- Card 8 -->
+                <a href="calculadora-gordura-circunferencia-marinha.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1549476464-37392f717541?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80&fm=webp" alt="Fita Métrica Antropometria" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag sports">Medidas</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>% Gordura (Marinha)</h3>
+                        <p>Cálculo simplificado apenas com fita métrica e circunferências.</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Nutrição Clínica -->
+    <section class="calculators-section" id="nutricao-clinica">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nutrição Clínica</h2>
+                <span class="badge" style="background:rgba(0, 168, 107, 0.1); color:var(--secondary);">Especialidade</span>
+            </div>
+
+            <div class="grid-small">
+                
+                <!-- Card GET -->
+                <a href="get.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="assets/img/get.png" alt="Gasto Energético Total" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag nutrition">Metabolismo</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Gasto Energético (GET)</h3>
+                        <p>Calcule suas necessidades calóricas diárias totais (OMS).</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+                <!-- Card ICE -->
+                <a href="ice.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="assets/img/ice.png" alt="Índice Cintura-Estatura" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag nutrition">Risco</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Índice ICE</h3>
+                        <p>Avaliação de risco cardiovascular pela relação cintura-altura.</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+                <!-- Card FFMI -->
+                <a href="ffmi.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="assets/img/ffmi.png" alt="Índice de Massa Livre de Gordura" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag sports">Massa Magra</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Índice FFMI</h3>
+                        <p>Analise o desenvolvimento muscular absoluto (Kouri et al.).</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AdSense Space - Middle -->
+    <div class="container adsense-container">
+        <div class="ad-label">Continua após a publicidade</div>
+        <div class="adsense-placeholder">Anúncio de Meio de Página / Responsivo</div>
+    </div>
+
+    <!-- Section: Performance Cardiorrespiratória -->
+    <section class="calculators-section" id="performance">
+        <div class="container">
+            <div class="section-header">
+                <h2>Performance Cardiorrespiratória</h2>
+                <span class="badge" style="background:var(--secondary-light); color:var(--secondary);">Novo</span>
+            </div>
+
+            <div class="grid-small">
+                
+                <!-- Card VO2max -->
+                <a href="vo2max.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80&fm=webp" alt="Teste de VO2max" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag sports">Fisiologia</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>VO₂máx Direto</h3>
+                        <p>Consumo máximo de oxigênio por protocolos oficiais.</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+                <!-- Card Zonas FC -->
+                <a href="zonasfc.html" class="calc-card card-small">
+                    <div class="card-image">
+                        <img src="assets/img/cardio.png" alt="Monitor Cardíaco" loading="lazy">
+                        <div class="card-overlay"></div>
+                        <span class="category-tag sports">Cárdio</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Zonas de FC</h3>
+                        <p>Defina suas faixas de treino com Tanaka e Karvonen.</p>
+                        <button class="btn-card-cta">Acessar <ion-icon name="calculator-outline"></ion-icon></button>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Health Guides (Articles) -->
+    <section id="guias" class="articles-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Guia <span class="highlight">BioTools</span> de Saúde</h2>
+            </div>
+            
+            <div class="article-grid">
+                <!-- Artigo 1 -->
+                <a href="artigo-perda-de-peso.html" class="article-card">
+                    <div class="article-thumb">
+                        <img src="https://images.unsplash.com/photo-1494390248081-4e521a5940db?auto=format&fit=crop&q=80&w=400&fm=webp" alt="Estratégias para Perda de Peso Saudável" loading="lazy">
+                    </div>
+                    <div class="article-info">
+                        <h3>Estratégias para Perda de Peso Saudável: O Guia Científico</h3>
+                        <p>Aprenda como o metabolismo, a nutrição e o treino operam juntos para um emagrecimento real e sustentável.</p>
+                        <span class="read-more">Ler Guia Completo <ion-icon name="book-outline"></ion-icon></span>
+                    </div>
+                </a>
+
+                <!-- Artigo 2 -->
+                <a href="artigo-creatina.html" class="article-card">
+                    <div class="article-thumb">
+                        <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&q=80&w=400&fm=webp" alt="Suplementação de Creatina" loading="lazy">
+                    </div>
+                    <div class="article-info">
+                        <h3>Guia de Suplementação: Creatina e Performance</h3>
+                        <p>O que a ciência mais recente diz sobre o suplemento mais estudado e seguro do mundo para força e cognição.</p>
+                        <span class="read-more">Ler Guia Completo <ion-icon name="book-outline"></ion-icon></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Kindle Ebooks Authority -->
+    <section class="ebook-section">
+        <div class="container">
+            <div class="ebook-card">
+                <div class="ebook-content">
+                    <span class="ebook-badge">Conhecimento de Alto Nível</span>
+                    <h2>Aprofunde sua Prática com a <span class="highlight">Ciência de Verdade</span></h2>
+                    <p>Como <strong>Biomédico Especialista em Biomedicina Estética, Hematologia Clínica e Banco de Sangue</strong>, reuni anos de experiência laboratorial e clínica em guias práticos e diretos.</p>
+                    <p class="ebook-subtitle">Leve protocolos validados e estratégias avançadas de saúde diretamente no seu Kindle.</p>
+                    
+                    <a href="https://www.amazon.com.br/stores/Juarez-Bruschi-Junior/author/B0GRBZFD3W?ref=ap_rdr&shoppingPortalEnabled=true" target="_blank" class="btn-amazon-exclusive">
+                        <ion-icon name="book-outline"></ion-icon>
+                        Acessar Biblioteca do Dr. Juarez na Amazon Kindle
+                    </a>
+                </div>
+                <div class="ebook-mockup">
+                    <div class="glow-effect"></div>
+                    <ion-icon name="library-outline" class="mockup-icon"></ion-icon>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AdSense Placeholder - Bottom -->
+    <div class="container adsense-container">
+        <div class="ad-label">Espaço para Publicidade (AdSense)</div>
+        <div class="adsense-placeholder">Anúncio Nativo / Sugestões de Conteúdo</div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-global-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Perguntas <span class="highlight">Frequentes</span></h2>
+            </div>
+            
+            <div class="faq-global-container">
+                <div class="faq-global-item">
+                    <h3>As calculadoras do BioTools são precisas?</h3>
+                    <p>Sim. Utilizamos as fórmulas padrão-ouro da literatura científica, como Harris-Benedict e Jackson-Pollock. Para máxima precisão, certifique-se de seguir o guia visual de medição disponível na <a href="calculadora-taxa-metabolica-basal.html">Calculadora de TMB</a>.</p>
+                </div>
+
+                <div class="faq-global-item">
+                    <h3>Qual a diferença entre TMB e Gasto Energético Total (GET)?</h3>
+                    <p>A TMB é a energia gasta para as funções vitais em repouso. O GET é a soma da TMB com o seu nível de atividade física diária. Você pode descobrir seu GET agora mesmo usando nosso simulador na <a href="calculadora-macronutrientes-dieta.html">Calculadora de Macros</a>.</p>
+                </div>
+
+                <div class="faq-global-item">
+                    <h3>Posso usar os resultados para prescrever dietas profissionalmente?</h3>
+                    <p>As ferramentas são auxiliares e de altíssima precisão técnica, porém nunca substituem o julgamento clínico. Recomendamos o uso por profissionais da saúde ou sob supervisão. Veja nossos <a href="#guias">Guias de Saúde</a> para entender melhor cada parâmetro.</p>
+                </div>
+
+                <div class="faq-global-item">
+                    <h3>O BioTools é gratuito?</h3>
+                    <p>Sim, nosso objetivo é democratizar o acesso a ferramentas de avaliação física e nutricional de alta qualidade. Todo o portal, incluindo as calculadoras avançadas, é de acesso livre e gratuito para a comunidade.</p>
+                </div>
+
+                <div class="faq-global-item">
+                    <h3>Quem é o responsável técnico pelo portal?</h3>
+                    <p>O BioTools é curado e desenvolvido pelo Dr. Juarez Bruschi Junior, Biomédico com especialização em Hematologia e Estética. A precisão dos algoritmos é auditada frequentemente para refletir as diretrizes mais recentes da OMS e ACSM. <a href="#sobre">Saiba mais sobre o Dr. Juarez</a>.</p>
+                </div>
+
+                <div class="faq-global-item">
+                    <h3>Como funciona a calculadora de IMC do BioTools?</h3>
+                    <p>Com base nos dados de peso e altura, nosso algoritmo classifica o resultado segundo as tabelas da Organização Mundial da Saúde (OMS), adaptadas para diferentes faixas etárias. <a href="calculadora-indice-massa-corporal.html">Calcule seu IMC agora</a>.</p>
+                </div>
+
+                <div class="faq-global-item">
+                    <h3>O que é taxa metabólica basal e por que é importante?</h3>
+                    <p>A TMB é o mínimo de energia que seu corpo gasta para sobreviver. Conhecê-la é fundamental para ajustar sua ingestão calórica, seja para emagrecer ou ganhar massa muscular de forma eficiente.</p>
+                </div>
+
+                <div class="faq-global-item">
+                    <h3>Posso usar as calculadoras para acompanhar minha evolução no treino?</h3>
+                    <p>Com certeza! Ao medir periodicamente seu percentual de gordura e sua força máxima (1RM), você consegue visualizar de forma técnica se sua composição corporal e desempenho estão evoluindo. <a href="calculadora-percentual-gordura-dobras.html">Acesse a Calculadora de Gordura</a>.</p>
+                </div>
+
+                <div class="faq-global-item">
+                    <h3>O BioTools substitui acompanhamento médico ou nutricional?</h3>
+                    <p>De forma alguma. Nossas ferramentas são de triagem e apoio. Todo planejamento clínico deve ser realizado ou validado por profissionais de saúde devidamente registrados.</p>
+                </div>
+
+                <div class="faq-global-item">
+                    <h3>Quais fórmulas científicas são usadas nas calculadoras?</h3>
+                    <p>Utilizamos Harris-Benedict, Mifflin-St Jeor, Jackson-Pollock, Siri, e as fórmulas de Pace de Corrida e Carga Máxima (1RM) mais respeitadas na fisiologia do exercício acadêmica.</p>
+                </div>
+
+                <div class="faq-global-item">
+                    <h3>Existe suporte para dúvidas sobre os cálculos?</h3>
+                    <p>Sim, oferecemos um canal de suporte consultivo. Caso tenha dúvidas técnicas sobre como as fórmulas foram aplicadas, você pode entrar em contato conosco para esclarecimentos profissionais.</p>
+                </div>
+
+                <div class="faq-global-item">
+                    <h3>O BioTools funciona em celular e tablet?</h3>
+                    <p>Sim, o site foi projetado com tecnologia responsiva de última geração, garantindo que todas as calculadoras e guias funcionem perfeitamente em qualquer dispositivo móvel.</p>
+                </div>
+
+
+
+                <div class="faq-global-item">
+                    <h3>As calculadoras são indicadas para atletas e pessoas comuns?</h3>
+                    <p>Sim. Nossos algoritmos possuem escalas de classificação diferenciadas que atendem desde o indivíduo sedentário até o atleta de alto rendimento, respeitando as variações fisiológicas.</p>
+                </div>
+
+                <div class="faq-global-item">
+                    <h3>O site é seguro para inserir meus dados pessoais?</h3>
+                    <p>Totalmente. O processamento dos dados é feito de forma segura (protocolo HTTPS) e não armazenamos informações sensíveis sem o seu consentimento explícito. Sua privacidade é nossa prioridade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Profile Section (Authority & Trust) -->
+    <section class="developer-profile" id="sobre">
+        <div class="container profile-container">
+            <div class="profile-avatar">
+                <img src="perfil-juarez.jpg" alt="Foto de Juarez Bruschi Junior" id="developer-photo" onerror="this.src='https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80'">
+            </div>
+            <div class="profile-info">
+                <h4>Direção Clínica e Desenvolvimento</h4>
+                <h3>Juarez Bruschi Junior</h3>
+                <p class="profile-credentials">Biomédico | Especialista em Biomedicina Estética, Hematologia Clínica e Banco de Sangue</p>
+                <p class="profile-description">
+                    Ferramentas desenvolvidas com rigor técnico e embasamento científico para otimizar o diagnóstico, a rotina profissional e a precisão das análises clínicas na área da saúde.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <ion-icon name="fitness-outline" class="logo-icon"></ion-icon>
+                    <span>BioTools</span>
+                </div>
+                <p>O portal definitivo de calculadoras clínicas, nutrologia e medicina esportiva.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Legal</h4>
+                    <a href="termos.html">Termos de Uso</a>
+                    <a href="privacidade.html">Política de Privacidade</a>
+                    <a href="disclaimer.html">Aviso Médico (Disclaimer)</a>
+
+                </div>
+                <div class="link-group">
+                    <h4>Contato</h4>
+                    <a href="https://api.whatsapp.com/send?phone=5554991603624&text=Ol%C3%A1%2C%20Juarez!%20Gostaria%20de%20anunciar%20no%20BioTools." target="_blank" rel="noopener noreferrer">
+                        <ion-icon name="logo-whatsapp" style="margin-right:5px;"></ion-icon> Anuncie conosco
+                    </a>
+                    <a href="https://api.whatsapp.com/send?phone=5554991603624&text=Ol%C3%A1%2C%20estou%20precisando%20de%20suporte%20no%20portal%20BioTools." target="_blank" rel="noopener noreferrer">
+                        <ion-icon name="logo-whatsapp" style="margin-right:5px;"></ion-icon> Suporte
+                    </a>
+                    <a href="https://api.whatsapp.com/send?phone=5554991603624&text=Tenho%20uma%20sugest%C3%A3o%20de%20Calculadora%20cl%C3%ADnica%20para%20voc%C3%AA!" target="_blank" rel="noopener noreferrer">
+                        <ion-icon name="bulb-outline" style="margin-right:5px;"></ion-icon> Sugerir Calculadora
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 BioTools. Todos os direitos reservados. <strong>Aviso:</strong> Nenhuma calculadora substitui a consulta de um profissional qualificado.</p>
+        </div>
+    </footer>
+
+    <!-- Global UI and Navigation Script -->
+    <script src="script-global.js"></script>
+    
+    <!-- JS for Filtering -->
+    <script>
+        function activateFilter(category) {
+            // Update Buttons
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if(btn.dataset.filter === category) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Update Cards
+            const cards = document.querySelectorAll('.calc-card');
+            cards.forEach(card => {
+                const tag = card.querySelector('.category-tag');
+                if (category === 'all') {
+                    card.style.display = 'block';
+                } else if (tag && tag.classList.contains(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activateFilter(btn.dataset.filter);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

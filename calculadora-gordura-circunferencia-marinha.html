@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Percentual de Gordura (Método da Marinha) | BioTools</title>
+    <meta name="description" content="Calcule seu percentual de gordura corporal pela circunferência. Método da Marinha dos EUA para avaliação física e controle de nutrição esportiva.">
+    <meta name="keywords" content="calculadora marinha, us navy body fat, gordura corporal fita métrica, antropometria, percentual gordura, bio-tools">
+    <meta name="author" content="Juarez Bruschi Junior">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Schema.org Markup for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de Gordura Corporal (Método Marinha)",
+      "operatingSystem": "All",
+      "applicationCategory": "HealthApplication",
+      "description": "Calculadora de gordura corporal baseada no protocolo de circunferências da Marinha dos Estados Unidos.",
+      "author": {
+        "@type": "Person",
+        "name": "Juarez Bruschi Junior"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calculadora.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .navy-card {
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.05) 0%, rgba(8, 145, 178, 0.1) 100%);
+            border-color: rgba(8, 145, 178, 0.3);
+        }
+        .navy-icon {
+            background-color: #0891b2;
+            color: white;
+        }
+        .measurement-guide {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .fold-input-group label {
+            width: 150px;
+        }
+    </style>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3241373482970085" crossorigin="anonymous"></script>
+</head>
+<body class="calculator-page">
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <ion-icon name="fitness-outline" class="logo-icon"></ion-icon>
+                <span>BioTools</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Início</a>
+                <a href="#" class="active">Calculadoras</a>
+                <a href="#">Sobre</a>
+            </nav>
+            <a href="index.html" class="back-link"><ion-icon name="arrow-back-outline"></ion-icon> Voltar</a>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="container calc-layout">
+        
+        <!-- Left Column: The Calculator Tool -->
+        <section class="calc-tool-section">
+            <div class="calc-header">
+                <div class="calc-badge sports" style="background-color: #0891b2;">Antropometria de Campo</div>
+                <h1>Calculadora de Gordura (Método Marinha EUA)</h1>
+                <p>O <em>US Navy Method</em> é um protocolo cientificamente validado mundialmente para aferir com alta precisão o BF% (Body Fat) utilizando apenas uma fita métrica flexível, sem a necessidade de um adipômetro clínico.</p>
+            </div>
+
+            <div class="calc-box">
+                <form id="navy-form" class="calc-form">
+                    
+                    <div class="form-group">
+                        <label>Sexo Biológico (Fórmulas Distintas) *</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="sexo" value="masculino" id="sexo-male" checked>
+                                <span class="radio-content">
+                                    <ion-icon name="male-outline"></ion-icon> Masculino
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="sexo" value="feminino" id="sexo-female">
+                                <span class="radio-content">
+                                    <ion-icon name="female-outline"></ion-icon> Feminino
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="altura">Altura (cm) *</label>
+                            <input type="number" step="0.5" id="altura" required min="100" max="250" placeholder="Ex: 175">
+                        </div>
+                        <div class="form-group">
+                            <label for="peso">Peso Opcional (kg)</label>
+                            <input type="number" step="0.1" id="peso" min="30" max="250" placeholder="(Apenas para classificar em kg)">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 15px;">
+                        <label>Circunferências Corporais em Centímetros (cm) *</label>
+                        <small class="form-help" style="margin-bottom: 16px;">Mantenha a fita firme, mas sem comprimir a pele.</small>
+                        
+                        <div class="fold-input-group">
+                            <label>Pescoço (cm)</label>
+                            <div style="width: 100%;">
+                                <input type="number" step="0.1" id="pescoco" required min="15" max="80" placeholder="Ex: 38">
+                                <div class="measurement-guide"><ion-icon name="information-circle"></ion-icon> Medir logo abaixo do Pomo de Adão (gogó).</div>
+                            </div>
+                        </div>
+                        
+                        <div class="fold-input-group">
+                            <label>Cintura / Abdome (cm)</label>
+                            <div style="width: 100%;">
+                                <input type="number" step="0.1" id="cintura" required min="40" max="250" placeholder="Ex: 85">
+                                <div class="measurement-guide"><ion-icon name="information-circle"></ion-icon> Homens: na altura do umbigo. Mulheres: na parte mais estreita (acima do umbigo).</div>
+                            </div>
+                        </div>
+                        
+                        <div class="fold-input-group" id="container-quadril" style="display: none;">
+                            <label>Quadril (cm)</label>
+                            <div style="width: 100%;">
+                                <input type="number" step="0.1" id="quadril" min="50" max="300" placeholder="Ex: 102">
+                                <div class="measurement-guide"><ion-icon name="information-circle"></ion-icon> Parte mais larga dos glúteos (Somente obrigatório para Mulheres).</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary calc-submit" style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);">
+                        <ion-icon name="calculator-outline"></ion-icon> Processar Circunferências
+                    </button>
+                </form>
+
+                <!-- Results Area -->
+                <div id="calc-result" class="calc-result hidden">
+                    <div class="result-header">
+                        <h2>Diagnóstico Antropométrico (US Navy)</h2>
+                    </div>
+                    
+                    <div class="result-cards">
+                        <div class="result-card navy-card highlight-card">
+                            <div class="result-icon navy-icon"><ion-icon name="body-outline"></ion-icon></div>
+                            <div class="result-data">
+                                <span class="result-label">Percentual de Gordura</span>
+                                <span class="result-value" id="res-bf" style="color: #0891b2;">-- <small>%</small></span>
+                                <span class="result-desc">Estimativa matemática com margem de erro de ±1% a 3% do DEXA.</span>
+                            </div>
+                        </div>
+
+                        <div class="result-card" style="background-color: white;">
+                            <div class="result-icon" style="background-color: #f1f5f9; color: var(--text-muted);"><ion-icon name="shield-checkmark"></ion-icon></div>
+                            <div class="result-data">
+                                <span class="result-label">Categorização (ACE)</span>
+                                <span class="result-value" id="res-classificacao" style="font-size: 1.4rem;">--</span>
+                                <span class="result-desc">American Council on Exercise.</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mass Division (If weight provided) -->
+                    <div class="result-macros" id="peso-result-box" style="display: none;">
+                        <h3>Distribuição de Massa Adotada (kg)</h3>
+                        <div class="macro-bars">
+                            <div class="macro-bar" style="border-left-color: var(--secondary);">
+                                <span class="macro-name">Massa Livre de Gordura</span>
+                                <span class="macro-val" id="res-massamagra">-- kg</span>
+                            </div>
+                            <div class="macro-bar" style="border-left-color: #ef4444;">
+                                <span class="macro-name">Massa Adiposa (Gordura)</span>
+                                <span class="macro-val" id="res-massagorda">-- kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Infographic Summary Card -->
+                    <div class="infographic-card">
+                        <div class="info-header">
+                            <div class="info-brand">BioTools</div>
+                            <div class="info-badge">Composição Corporal</div>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-val" id="info-navy-bf">--</span>
+                                <span class="info-label">% Gordura</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-val" style="font-size: 1.1rem; padding-top: 10px;" id="info-navy-status">--</span>
+                                <span class="info-label">Classificação</span>
+                            </div>
+                        </div>
+                        <div class="info-footer">
+                            Método: U.S. Navy (Circunferência)
+                        </div>
+                    </div>
+                    
+                    <!-- Sharing Section -->
+                    <div class="share-container">
+                        <span class="share-label">Compartilhar meu resultado:</span>
+                        <div class="share-buttons">
+                            <button type="button" onclick="sharePage('whatsapp')" class="share-btn whatsapp">
+                                <ion-icon name="logo-whatsapp"></ion-icon> WhatsApp
+                            </button>
+                            <button type="button" onclick="sharePage('instagram')" class="share-btn instagram">
+                                <ion-icon name="logo-instagram"></ion-icon> Instagram
+                            </button>
+                            <button type="button" onclick="sharePage('facebook')" class="share-btn facebook">
+                                <ion-icon name="logo-facebook"></ion-icon> Facebook
+                            </button>
+                            <button type="button" onclick="sharePage('linkedin')" class="share-btn linkedin">
+                                <ion-icon name="logo-linkedin"></ion-icon> LinkedIn
+                            </button>
+                            <button type="button" onclick="sharePage('native')" class="share-btn native" title="Mais opções">
+                                <ion-icon name="share-social-outline"></ion-icon> Copiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btn-recalc" class="btn-secondary" style="margin-top: 25px;">Realocar Medidas</button>
+                </div>
+            </div>
+            
+            <!-- New LP Content: Visual Guide for Measurements -->
+            <div class="scientific-context" style="margin-bottom: 30px;">
+                <h2>Como medir corretamente?</h2>
+                <p>A precisão do método depende da técnica da fita. Siga estas orientações oficiais:</p>
+                <div class="step-guide">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <strong>Pescoço</strong>
+                        <p>Meça logo abaixo da laringe. Incline a cabeça levemente para baixo para isolar o músculo.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <strong>Cintura</strong>
+                        <p>No ponto mais estreito para mulheres, e na altura do umbigo para homens. Não murchar a barriga.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <strong>Quadril (Feminino)</strong>
+                        <p>Na maior circunferência dos glúteos. Essencial para o cálculo do percentual feminino.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scientific-context">
+                <h2>Metodologia Científica e Embasamento (DoD)</h2>
+                
+                <div class="context-block">
+                    <h3>O Protocolo do Departamento de Defesa (DoD)</h3>
+                    <p>Adotado na década de 1980 pelo Naval Health Research Center. Este modelo logarítmico estima a densidade corporal subtraindo áreas de alta lipogênese (Cintura) de áreas estruturais (Pescoço/Altura).</p>
+                </div>
+
+                <!-- New LP Content: ACE Classification Table -->
+                <div class="context-block">
+                    <h3>Classificação de Gordura (ACE)</h3>
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Categoria</th>
+                                    <th>Mulheres (%)</th>
+                                    <th>Homens (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Gordura Essencial</td>
+                                    <td>10 - 13%</td>
+                                    <td>2 - 5%</td>
+                                </tr>
+                                <tr>
+                                    <td>Atletas</td>
+                                    <td>14 - 20%</td>
+                                    <td>6 - 13%</td>
+                                </tr>
+                                <tr>
+                                    <td>Fitness</td>
+                                    <td>21 - 24%</td>
+                                    <td>14 - 17%</td>
+                                </tr>
+                                <tr>
+                                    <td>Aceitável</td>
+                                    <td>25 - 31%</td>
+                                    <td>18 - 24%</td>
+                                </tr>
+                                <tr>
+                                    <td>Obesidade</td>
+                                    <td>> 32%</td>
+                                    <td>> 25%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- New LP Content: FAQ Section -->
+                <div class="faq-section">
+                    <h3>Perguntas sobre o Método Marinha</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">Quão preciso é este método? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Estudos mostram que o método da Marinha possui uma margem de erro de aproximadamente 3% em relação ao DEXA (padrão-ouro). É uma ferramenta excelente pela simplicidade e por não exigir equipamentos caros.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Posso usar fita de construção? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Não é recomendado. Use uma fita métrica de costureiro (flexível). Fitas rígidas não contornam as curvas do corpo com precisão, o que pode dar resultados falsos.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Por que o pescoço entra no cálculo? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            O pescoço serve como uma medida de controle da estrutura óssea e muscular que não acumula muita gordura. Ao comparar o pescoço com a cintura, o logaritmo consegue isolar melhor o tecido adiposo.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="context-block caution-block" style="margin-top: 40px;">
+                    <ion-icon name="warning-outline"></ion-icon>
+                    <div>
+                        <strong>Dica de Especialista:</strong>
+                        <p>Para resultados mais confiáveis, meça sempre no mesmo horário do dia (preferencialmente em jejum pela manhã) para evitar variações de inchaço abdominal.</p>
+                    </div>
+                </div>
+
+                <!-- New LP Content: Next Steps -->
+                <div style="margin-top: 50px; border-top: 1px solid var(--border-color); padding-top: 30px;">
+                    <h3>Combine com outros Cálculos</h3>
+                    <div class="next-steps-grid">
+                        <a href="calculadora-taxa-metabolica-basal.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="flame-outline"></ion-icon></div>
+                            <div>
+                                <strong>Gasto Calórico (TMB)</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Use seu percentual para refinar suas calorias.</p>
+                            </div>
+                        </a>
+                        <a href="calculadora-macronutrientes-dieta.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="nutrition-outline"></ion-icon></div>
+                            <div>
+                                <strong>Divisão de Macros</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Prescreva sua dieta com base nos resultados.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="clinical-dev">
+                    <div class="dev-avatar">
+                        <ion-icon name="medkit"></ion-icon>
+                    </div>
+                    <div class="dev-info">
+                        <strong>Desenvolvido e Auditado por:</strong>
+                        <span>Juarez Bruschi Junior | Especialista Biomédico</span>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Right Column: AdSense Spacer -->
+        <aside class="calc-sidebar">
+            <div class="adsense-sticky">
+                <div class="ad-label">Publicidade (AdSense)</div>
+                <div class="adsense-placeholder ad-sidebar">
+                    Anúncio Vertical<br>Sidebar Fixa
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer calc-footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 BioTools. O método US Navy é para avaliação de triagem fitness, não substituindo exames de imagem clínica padronizada como o DEXA.</p>
+        </div>
+    </footer>
+
+    <!-- Global UI script -->
+    <script src="script-global.js"></script>
+    <!-- Logic Script -->
+    <script src="script-gordura-circunferencia-marinha.js"></script>
+</body>
+</html>

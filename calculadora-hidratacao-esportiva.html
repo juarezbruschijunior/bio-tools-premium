@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Hidratação Esportiva e Sudorese - BioTools</title>
+    <meta name="description" content="Calcule sua necessidade hídrica pré, intra e pós-treino com precisão. Otimize seu desempenho esportivo calculando sua taxa de sudorese personalizada.">
+    <meta name="keywords" content="calculadora hidratação, taxa de sudorese, hidratação esporte, reposição hídrica, água treino, bio-tools">
+    <meta name="author" content="Juarez Bruschi Junior">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Schema.org Markup for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de Hidratação Esportiva",
+      "operatingSystem": "All",
+      "applicationCategory": "HealthApplication",
+      "description": "Calculadora para estimar a necessidade hídrica diária e a taxa de sudorese específica para cada modalidade esportiva.",
+      "author": {
+        "@type": "Person",
+        "name": "Juarez Bruschi Junior"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calculadora.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .liquid-card {
+            background: linear-gradient(135deg, rgba(15, 82, 186, 0.05) 0%, rgba(65, 117, 223, 0.1) 100%);
+            border-color: var(--primary-light);
+        }
+        .liquid-icon {
+            background-color: var(--primary);
+            color: white;
+        }
+    </style>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3241373482970085" crossorigin="anonymous"></script>
+</head>
+<body class="calculator-page">
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <ion-icon name="fitness-outline" class="logo-icon"></ion-icon>
+                <span>BioTools</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Início</a>
+                <a href="#" class="active">Calculadoras</a>
+                <a href="#">Sobre</a>
+            </nav>
+            <a href="index.html" class="back-link"><ion-icon name="arrow-back-outline"></ion-icon> Voltar</a>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="container calc-layout">
+        
+        <!-- Left Column: The Calculator Tool -->
+        <section class="calc-tool-section">
+            <div class="calc-header">
+                <div class="calc-badge sports" style="background-color: #0ea5e9;">Medicina Esportiva</div>
+                <h1>Calculadora de Hidratação e Sudorese</h1>
+                <p>Otimize o desempenho esportivo calculando a ingestão de líquidos pré, intra e pós-treino com base na taxa de perda de fluido (sweat rate protocol).</p>
+            </div>
+
+            <div class="calc-box">
+                <form id="hidra-form" class="calc-form">
+                    
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: span 3;">
+                            <label for="peso-base">Peso Corporal Inicial (kg) *</label>
+                            <input type="number" step="0.1" id="peso-base" required min="30" max="250" placeholder="Ex: 75.5">
+                            <small class="form-help">Peso medido nu, e após esvaziamento vesical (urinar).</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Deseja calcular o esquema de reposição baseado em Treino Real (Sudorese) ou Estimativa Geral? *</label>
+                        <select id="tipo-calculo" name="tipo-calculo" onchange="toggleForm()">
+                            <option value="estimativa">Estimativa Geral Diária / Básica (Por Kg)</option>
+                            <option value="sudorese" selected>Protocolo Científico de Sudorese (Recomendado para Atletas)</option>
+                        </select>
+                    </div>
+
+                    <div id="dados-sudorese">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="peso-final">Peso Pós-Treino (kg) *</label>
+                                <input type="number" step="0.1" id="peso-final" min="30" max="250" placeholder="Ex: 74.2">
+                            </div>
+                            <div class="form-group">
+                                <label for="tempo">Tempo de Treino (h) *</label>
+                                <input type="number" step="0.25" id="tempo" min="0.25" max="10" placeholder="Ex: 1.5 (Uma hora e meia)">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group" style="grid-column: span 3;">
+                                <label for="ingestao">Quantidade de líquido ingerida DURANTE o treino (ml)</label>
+                                <input type="number" id="ingestao" min="0" max="5000" placeholder="Ex: 500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary calc-submit" style="background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);">
+                        <ion-icon name="water-outline"></ion-icon> Calcular Estratégia de Hidratação
+                    </button>
+                </form>
+
+                <!-- Results Area -->
+                <div id="calc-result" class="calc-result hidden">
+                    <div class="result-header">
+                        <h2>Estratégia de Reposição Hídrica</h2>
+                    </div>
+                    
+                    <div class="result-cards" style="grid-template-columns: 1fr;" id="card-sudorese-result">
+                        <div class="result-card liquid-card" style="justify-content: center; text-align: center;">
+                            <div class="result-data">
+                                <span class="result-label" style="color: var(--primary);">Taxa de Sudorese Específica</span>
+                                <span class="result-value" id="res-taxa" style="color: var(--primary);">-- <small>ml/hora</small></span>
+                                <span class="result-desc">O volume ideal de líquidos que deve ser ingerido **A CADA HORA** de atividade nesta mesma intensidade e clima.</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Reposition Plan -->
+                    <div class="result-macros" style="margin-top: 20px;">
+                        <h3>Protocolo Clínico (ACSM & NATA)</h3>
+                        <div class="macro-bars">
+                            <div class="macro-bar" style="border-left-color: #94a3b8;">
+                                <span class="macro-name">PRÉ-TREINO (2 a 4 horas antes)</span>
+                                <span class="macro-val" id="res-pre">-- ml</span>
+                            </div>
+                            <div class="macro-bar" style="border-left-color: #38bdf8; display: none;" id="bar-intra">
+                                <span class="macro-name">INTRA-TREINO (A cada 15-20 min)</span>
+                                <span class="macro-val" id="res-intra">-- ml</span>
+                            </div>
+                            <div class="macro-bar" style="border-left-color: #0284c7;" id="bar-pos">
+                                <span class="macro-name">PÓS-TREINO (Para restabelecer a perda hídrica)</span>
+                                <span class="macro-val" id="res-pos">-- ml</span>
+                            </div>
+                            <div class="macro-bar" style="border-left-color: #10b981;" id="bar-diario">
+                                <span class="macro-name">INGESTÃO TOTAL DIÁRIA (Dias de Repouso)</span>
+                                <span class="macro-val" id="res-diario">-- L</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Infographic Summary Card -->
+                    <div class="infographic-card">
+                        <div class="info-header">
+                            <div class="info-brand">BioTools</div>
+                            <div class="info-badge">Hidratação</div>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-val" id="info-water">--</span>
+                                <span class="info-label">Kcal / Litro</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-val" id="info-total-water">--</span>
+                                <span class="info-label">Meta Diária (L)</span>
+                            </div>
+                        </div>
+                        <div class="info-footer">
+                            Protocolo Científico: ACSM
+                        </div>
+                    </div>
+                    
+                    <!-- Sharing Section -->
+                    <div class="share-container">
+                        <span class="share-label">Compartilhar meu resultado:</span>
+                        <div class="share-buttons">
+                            <button type="button" onclick="sharePage('whatsapp')" class="share-btn whatsapp">
+                                <ion-icon name="logo-whatsapp"></ion-icon> WhatsApp
+                            </button>
+                            <button type="button" onclick="sharePage('instagram')" class="share-btn instagram">
+                                <ion-icon name="logo-instagram"></ion-icon> Instagram
+                            </button>
+                            <button type="button" onclick="sharePage('facebook')" class="share-btn facebook">
+                                <ion-icon name="logo-facebook"></ion-icon> Facebook
+                            </button>
+                            <button type="button" onclick="sharePage('linkedin')" class="share-btn linkedin">
+                                <ion-icon name="logo-linkedin"></ion-icon> LinkedIn
+                            </button>
+                            <button type="button" onclick="sharePage('native')" class="share-btn native" title="Mais opções">
+                                <ion-icon name="share-social-outline"></ion-icon> Copiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btn-recalc" class="btn-secondary" style="margin-top: 25px;">Novo Cronograma</button>
+                </div>
+            </div>
+            
+            <!-- New LP Content: Visual Guide for Hydration Status -->
+            <div class="scientific-context" style="margin-bottom: 30px;">
+                <h2>Como avaliar sua hidratação?</h2>
+                <p>O corpo dá sinais claros através da urina. Use este guia visual rápido para monitorar seu estado hídrico:</p>
+                <div class="step-guide">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <strong>Amarelo Palha</strong>
+                        <p>Hidratação ideal. Continue com o consumo regular de água.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <strong>Amarelo Escuro</strong>
+                        <p>Desidratação leve. Beba 500ml de água imediatamente.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <strong>Âmbar / Laranja</strong>
+                        <p>Desidratação severa. Risco de fadiga e perda de rendimento térmico.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scientific-context">
+                <h2>Metodologia Científica e Embasamento</h2>
+                
+                <div class="context-block">
+                    <h3>Fisiologia da Desidratação no Esporte</h3>
+                    <p>O American College of Sports Medicine (ACSM) adverte que perdas hídricas superiores a 2% do peso corporal reduzem a função cognitiva e a performance aeróbica.</p>
+                </div>
+
+                <!-- New LP Content: Sweat Loss Table -->
+                <div class="context-block">
+                    <h3>Impacto da Perda Hídrica no Desempenho</h3>
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>% Perda de Peso</th>
+                                    <th>Impacto Fisiológico</th>
+                                    <th>Sintomas Comuns</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1% - 2%</td>
+                                    <td>Leve comprometimento térmico.</td>
+                                    <td>Sede sedenta, boca seca.</td>
+                                </tr>
+                                <tr>
+                                    <td>3% - 4%</td>
+                                    <td>Queda de 20% no rendimento físico.</td>
+                                    <td>Cefaleia, tontura, irritabilidade.</td>
+                                </tr>
+                                <tr>
+                                    <td>5% - 6%</td>
+                                    <td>Dificuldade de concentração grave.</td>
+                                    <td>Frequência cardíaca elevada, calafrios.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- New LP Content: FAQ Section -->
+                <div class="faq-section">
+                    <h3>Dúvidas sobre Hidratação Esportiva</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">Água gelada ou temperatura ambiente? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            A água fria (entre 15°C e 21°C) é absorvida mais rapidamente pelo estômago e ajuda a resfriar a temperatura central do corpo durante o exercício intenso, sendo preferível no intra-treino.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Quando devo usar isotônicos? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Apenas água é suficiente para treinos de até 60 minutos. Acima disso, ou em clima muito quente com alta sudorese, os eletrólitos (sódio e potássio) dos isotônicos são vitais para evitar cãibras e hiponatremia.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">O café desidrata o corpo? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            A cafeína tem um efeito diurético leve, mas estudos mostram que o consumo moderado (até 3 xícaras) não causa desidratação em indivíduos acostumados, pois o líquido do café compensa a perda urinária.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="context-block caution-block" style="margin-top: 40px;">
+                    <ion-icon name="warning-outline"></ion-icon>
+                    <div>
+                        <strong>Observação Clínica:</strong>
+                        <p>A taxa de sudorese varia com a umidade e temperatura. Refaça este cálculo sempre que mudar o local de treino (ex: sair da academia com ar-condicionado para correr na rua).</p>
+                    </div>
+                </div>
+
+                <!-- New LP Content: Next Steps -->
+                <div style="margin-top: 50px; border-top: 1px solid var(--border-color); padding-top: 30px;">
+                    <h3>Próximo Passo Recomendado</h3>
+                    <div class="next-steps-grid">
+                        <a href="calculadora-pace-corrida.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="speedometer-outline"></ion-icon></div>
+                            <div>
+                                <strong>Calculadora de Pace</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Corra no ritmo certo e planeje sua hidratação.</p>
+                            </div>
+                        </a>
+                        <a href="calculadora-macronutrientes-dieta.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="nutrition-outline"></ion-icon></div>
+                            <div>
+                                <strong>Ajustar Dietas/Macros</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">A nutrição e a água andam juntas.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="clinical-dev">
+                    <div class="dev-avatar">
+                        <ion-icon name="medkit"></ion-icon>
+                    </div>
+                    <div class="dev-info">
+                        <strong>Desenvolvido e Auditado por:</strong>
+                        <span>Juarez Bruschi Junior | Especialista Biomédico</span>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Right Column: AdSense Spacer -->
+        <aside class="calc-sidebar">
+            <div class="adsense-sticky">
+                <div class="ad-label">Publicidade (AdSense)</div>
+                <div class="adsense-placeholder ad-sidebar">
+                    Anúncio Vertical<br>Sidebar Fixa
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer calc-footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 BioTools. Todos os direitos reservados. <strong>Aviso:</strong> Cálculos fisiológicos não substituem o acompanhamento de um Nutricionista Esportivo ou Médico.</p>
+        </div>
+    </footer>
+
+    <!-- Global UI script -->
+    <script src="script-global.js"></script>
+    <!-- Logic Script -->
+    <script src="script-hidratacao-esportiva.js"></script>
+    <script>
+        function toggleForm() {
+            var tipo = document.getElementById("tipo-calculo").value;
+            var divSudorese = document.getElementById("dados-sudorese");
+            if(tipo === "estimativa") {
+                divSudorese.style.display = "none";
+                document.getElementById('peso-final').removeAttribute('required');
+                document.getElementById('tempo').removeAttribute('required');
+            } else {
+                divSudorese.style.display = "block";
+                document.getElementById('peso-final').setAttribute('required', 'true');
+                document.getElementById('tempo').setAttribute('required', 'true');
+            }
+        }
+    </script>
+</body>
+</html>

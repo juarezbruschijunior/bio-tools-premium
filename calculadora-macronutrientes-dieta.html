@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Macros e Dieta para Nutrição Esportiva | BioTools</title>
+    <meta name="description" content="Planeje sua dieta com precisão. Calcule proteínas, carbs e gorduras para hipertrofia ou definição com foco em nutrição esportiva avançada.">
+    <meta name="keywords" content="calculadora macros, macronutrientes, calcular dieta, proteínas, carboidratos, gorduras, bio-tools">
+    <meta name="author" content="Juarez Bruschi Junior">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Schema.org Markup for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de Macronutrientes",
+      "operatingSystem": "All",
+      "applicationCategory": "HealthApplication",
+      "description": "Calculadora para planejamento dietético e divisão de macronutrientes baseada em objetivos clínicos e estéticos.",
+      "author": {
+        "@type": "Person",
+        "name": "Juarez Bruschi Junior"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calculadora.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3241373482970085" crossorigin="anonymous"></script>
+</head>
+<body class="calculator-page">
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <ion-icon name="fitness-outline" class="logo-icon"></ion-icon>
+                <span>BioTools</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Início</a>
+                <a href="#" class="active">Calculadoras</a>
+                <a href="#">Sobre</a>
+            </nav>
+            <a href="index.html" class="back-link"><ion-icon name="arrow-back-outline"></ion-icon> Voltar</a>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="container calc-layout">
+        
+        <!-- Left Column: The Calculator Tool -->
+        <section class="calc-tool-section">
+            <div class="calc-header">
+                <div class="calc-badge nutrition">Nutrição Funcional e Clínica</div>
+                <h1>Calculadora de Macronutrientes e Calorias</h1>
+                <p>Planeje a divisão exata de Proteínas, Carboidratos e Lipídios de acordo com o objetivo (Emagrecimento, Hipertrofia ou Manutenção) e preferência dietética.</p>
+            </div>
+
+            <div class="calc-box">
+                <form id="macros-form" class="calc-form">
+                    
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: span 3;">
+                            <label for="calorias">Alvo Calórico Diário (kcal) *</label>
+                            <input type="number" id="calorias" name="calorias" required min="800" max="8000" placeholder="Ex: 2500 kcal (Use a calc. TMB se não souber)">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Objetivo Clínico / Estético *</label>
+                        <div class="radio-group" style="grid-template-columns: 1fr 1fr 1fr;">
+                            <label class="radio-card">
+                                <input type="radio" name="objetivo" value="deficit">
+                                <span class="radio-content" style="font-size: 0.9rem; padding: 12px;">
+                                    <ion-icon name="trending-down"></ion-icon> Emagrecimento
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="objetivo" value="manutencao" checked>
+                                <span class="radio-content" style="font-size: 0.9rem; padding: 12px;">
+                                    <ion-icon name="remove"></ion-icon> Manutenção
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="objetivo" value="superavit">
+                                <span class="radio-content" style="font-size: 0.9rem; padding: 12px;">
+                                    <ion-icon name="trending-up"></ion-icon> Hipertrofia
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="estrategia">Estratégia Nutricional (Distribuição) *</label>
+                        <select id="estrategia" name="estrategia">
+                            <option value="balanceada">Balanceada (50% Carb, 25% Prot, 25% Gord) - Recomendação Geral</option>
+                            <option value="high-protein">High Protein (40% Carb, 35% Prot, 25% Gord) - Foco em Hipertrofia</option>
+                            <option value="low-carb">Low Carb (30% Carb, 40% Prot, 30% Gord) - Resistência Insulínica / Seca</option>
+                            <option value="cetogenica">Cetogênica (5% Carb, 25% Prot, 70% Gord) - Protocolo Restrito</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary calc-submit">
+                        <ion-icon name="pie-chart"></ion-icon> Distribuir Macros
+                    </button>
+                </form>
+
+                <!-- Results Area -->
+                <div id="calc-result" class="calc-result hidden">
+                    <div class="result-header">
+                        <h2>Prescrição Dietética</h2>
+                    </div>
+                    
+                    <div class="result-cards" style="grid-template-columns: 1fr;">
+                        <div class="result-card highlight-card" style="justify-content: center; text-align: center;">
+                            <div class="result-data">
+                                <span class="result-label">Alvo Calórico Diário</span>
+                                <span class="result-value" id="res-kcal">-- <small>kcal</small></span>
+                                <span class="result-desc">Distribuição baseada na estratégia selecionada</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-macros">
+                        <h3>Plano de Macronutrientes (Gramas / Dia)</h3>
+                        <div class="macro-bars">
+                            <div class="macro-bar">
+                                <span class="macro-name">Carboidratos</span>
+                                <div style="text-align: right;">
+                                    <span class="macro-val" id="res-carb">-- g</span>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);" id="perc-carb">--%</div>
+                                </div>
+                            </div>
+                            <div class="macro-bar">
+                                <span class="macro-name">Proteínas</span>
+                                <div style="text-align: right;">
+                                    <span class="macro-val" id="res-prot">-- g</span>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);" id="perc-prot">--%</div>
+                                </div>
+                            </div>
+                            <div class="macro-bar">
+                                <span class="macro-name">Gorduras (Lipídios)</span>
+                                <div style="text-align: right;">
+                                    <span class="macro-val" id="res-fat">-- g</span>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);" id="perc-fat">--%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Infographic Summary Card -->
+                    <div class="infographic-card">
+                        <div class="info-header">
+                            <div class="info-brand">BioTools</div>
+                            <div class="info-badge">Macro Plano</div>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-val" id="info-kcal">--</span>
+                                <span class="info-label">Meta Kcal</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-val" id="info-macro-p">--</span>
+                                <span class="info-label">Proteína (g)</span>
+                            </div>
+                        </div>
+                        <div class="info-footer">
+                            Estratégia: <span id="info-goal">Personalizada</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Sharing Section -->
+                    <div class="share-container">
+                        <span class="share-label">Compartilhar meu resultado:</span>
+                        <div class="share-buttons">
+                            <button type="button" onclick="sharePage('whatsapp')" class="share-btn whatsapp">
+                                <ion-icon name="logo-whatsapp"></ion-icon> WhatsApp
+                            </button>
+                            <button type="button" onclick="sharePage('instagram')" class="share-btn instagram">
+                                <ion-icon name="logo-instagram"></ion-icon> Instagram
+                            </button>
+                            <button type="button" onclick="sharePage('facebook')" class="share-btn facebook">
+                                <ion-icon name="logo-facebook"></ion-icon> Facebook
+                            </button>
+                            <button type="button" onclick="sharePage('linkedin')" class="share-btn linkedin">
+                                <ion-icon name="logo-linkedin"></ion-icon> LinkedIn
+                            </button>
+                            <button type="button" onclick="sharePage('native')" class="share-btn native" title="Mais opções">
+                                <ion-icon name="share-social-outline"></ion-icon> Copiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btn-recalc" class="btn-secondary" style="margin-top: 25px;">Recalcular Macros</button>
+                </div>
+            </div>
+            
+            <!-- New LP Content: Visual Guide for Plate Balance -->
+            <div class="scientific-context" style="margin-bottom: 30px;">
+                <h2>Como dividir seu prato?</h2>
+                <p>O cálculo é o primeiro passo. A montagem do prato é a execução. Veja a proporção visual sugerida:</p>
+                <div class="step-guide">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <strong>Vegetais e Fibras</strong>
+                        <p>Devem ocupar metade do prato (50%). Garante saciedade e micronutrientes.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <strong>Proteínas</strong>
+                        <p>Ocupam 1/4 do prato (25%). Essencial para construção muscular.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <strong>Carboidratos</strong>
+                        <p>Ocupam o 1/4 restante (25%). Sua principal fonte de energia.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scientific-context">
+                <h2>Metodologia Científica e Embasamento</h2>
+                
+                <div class="context-block">
+                    <h3>A Importância da Distribuição (AMDR)</h3>
+                    <p>A AMDR (Acceptable Macronutrient Distribution Range) orienta que o equilíbrio entre os macros evita deficiências nutricionais e otimiza a queima de gordura ou ganho de massa.</p>
+                </div>
+
+                <!-- New LP Content: Macro Importance Table -->
+                <div class="context-block">
+                    <h3>Funções Vitais dos Macronutrientes</h3>
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nutriente</th>
+                                    <th>Kcal/g</th>
+                                    <th>Principal Função</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Proteínas</td>
+                                    <td>4 kcal</td>
+                                    <td>Construção de tecidos e síntese enzimática.</td>
+                                </tr>
+                                <tr>
+                                    <td>Carboidratos</td>
+                                    <td>4 kcal</td>
+                                    <td>Combustível primário para cérebro e músculos.</td>
+                                </tr>
+                                <tr>
+                                    <td>Gorduras</td>
+                                    <td>9 kcal</td>
+                                    <td>Produção hormonal e membrana celular.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- New LP Content: FAQ Section -->
+                <div class="faq-section">
+                    <h3>Dúvidas sobre Macronutrientes</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">Posso comer qualquer coisa se bater os macros? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            A estratégia "If It Fits Your Macros" (IIFYM) foca em calorias, mas a saúde depende da qualidade (micronutrientes). Uma dieta baseada em ultraprocessados prejudica o rendimento e a longevidade mesmo "batendo os macros".
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Quanto de proteína eu realmente preciso? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Para pessoas sedentárias, 0.8g a 1.0g por kg de peso é suficiente. Para quem treina pesado visando hipertrofia, a ciência recomenda entre 1.6g a 2.2g por kg de peso corporal.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">A gordura da dieta vira gordura no corpo? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Não necessariamente. O que faz você ganhar gordura é o excesso calórico total. As gorduras saudáveis (azeite, abacate, peixes) são fundamentais para que seus hormônios funcionem e ajudem a queimar gordura.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="context-block caution-block" style="margin-top: 40px;">
+                    <ion-icon name="warning-outline"></ion-icon>
+                    <div>
+                        <strong>Observação Clínica:</strong>
+                        <p>Estratégias drásticas como a dieta Cetogênica devem ser feitas com supervisão profissional, pois alteram drasticamente o equilíbrio eletrolítico do corpo.</p>
+                    </div>
+                </div>
+
+                <!-- New LP Content: Next Steps -->
+                <div style="margin-top: 50px; border-top: 1px solid var(--border-color); padding-top: 30px;">
+                    <h3>Complete sua Dieta</h3>
+                    <div class="next-steps-grid">
+                        <a href="calculadora-taxa-metabolica-basal.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="flame-outline"></ion-icon></div>
+                            <div>
+                                <strong>Calcular Kcal Totais</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Descubra seu gasto energético diário.</p>
+                            </div>
+                        </a>
+                        <a href="calculadora-hidratacao-esportiva.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="water-outline"></ion-icon></div>
+                            <div>
+                                <strong>Calculadora de Água</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">De nada adianta os macros sem hidratação.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="clinical-dev">
+                    <div class="dev-avatar">
+                        <ion-icon name="medkit"></ion-icon>
+                    </div>
+                    <div class="dev-info">
+                        <strong>Desenvolvido e Auditado por:</strong>
+                        <span>Juarez Bruschi Junior | Especialista Biomédico</span>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Right Column: AdSense Sidebar -->
+        <aside class="calc-sidebar">
+            <div class="adsense-sticky">
+                <div class="ad-label">Publicidade (AdSense)</div>
+                <div class="adsense-placeholder ad-sidebar">
+                    Anúncio Vertical<br>Sidebar Fixa
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer calc-footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 BioTools. Todos os direitos reservados. <strong>Aviso Médico:</strong> O uso destas fórmulas é para triagem e planejamento dietológico. Não substitui o diagnóstico profissional.</p>
+        </div>
+    </footer>
+
+    <!-- Global UI script -->
+    <script src="script-global.js"></script>
+    <!-- Logic Script -->
+    <script src="script-macronutrientes-dieta.js"></script>
+</body>
+</html>

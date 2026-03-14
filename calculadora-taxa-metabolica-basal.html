@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de TMB e Gasto Energético Total (GET) | BioTools</title>
+    <meta name="description" content="Descubra seu gasto energético total (GET) e taxa metabólica basal com precisão. Otimize sua nutrição esportiva com fórmulas científicas validadas.">
+    <meta name="keywords" content="calculadora tmb, taxa metabólica basal, harris-benedict, mifflin-st jeor, gasto energético total, bio-tools">
+    <meta name="author" content="Juarez Bruschi Junior">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Schema.org Markup for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de Taxa Metabólica Basal (TMB)",
+      "operatingSystem": "All",
+      "applicationCategory": "HealthApplication",
+      "description": "Calculadora clínica para estimar a Taxa Metabólica Basal (TMB) e o Gasto Energético Total (GET) com base em fórmulas científicas validadas.",
+      "author": {
+        "@type": "Person",
+        "name": "Juarez Bruschi Junior"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calculadora.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3241373482970085" crossorigin="anonymous"></script>
+</head>
+<body class="calculator-page">
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <ion-icon name="fitness-outline" class="logo-icon"></ion-icon>
+                <span>BioTools</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Início</a>
+                <a href="#" class="active">Calculadoras</a>
+                <a href="#">Sobre</a>
+            </nav>
+            <a href="index.html" class="back-link"><ion-icon name="arrow-back-outline"></ion-icon> Voltar</a>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="container calc-layout">
+        
+        <!-- Left Column: The Calculator Tool -->
+        <section class="calc-tool-section">
+            <div class="calc-header">
+                <div class="calc-badge nutrition">Nutrição Funcional e Clínica</div>
+                <h1>Calculadora de Taxa Metabólica Basal (TMB)</h1>
+                <p>Estime o gasto energético de repouso utilizando as equações preditivas mais validadas na literatura científica (Harris-Benedict e Mifflin-St Jeor).</p>
+            </div>
+
+            <div class="calc-box">
+                <form id="tmb-form" class="calc-form">
+                    
+                    <div class="form-group">
+                        <label>Sexo Biológico *</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="sexo" value="masculino" checked>
+                                <span class="radio-content">
+                                    <ion-icon name="male-outline"></ion-icon> Masculino
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="sexo" value="feminino">
+                                <span class="radio-content">
+                                    <ion-icon name="female-outline"></ion-icon> Feminino
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="idade">Idade (anos) *</label>
+                            <input type="number" id="idade" name="idade" required min="15" max="120" placeholder="Ex: 30">
+                        </div>
+                        <div class="form-group">
+                            <label for="peso">Peso (kg) *</label>
+                            <input type="number" step="0.1" id="peso" name="peso" required min="30" max="300" placeholder="Ex: 75.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="altura">Altura (cm) *</label>
+                            <input type="number" id="altura" name="altura" required min="100" max="250" placeholder="Ex: 175">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formula">Equação Preditiva *</label>
+                        <select id="formula" name="formula">
+                            <option value="mifflin">Mifflin-St Jeor (1990) - Recomendada</option>
+                            <option value="harris">Harris-Benedict (Revisada por Roza e Shizgal, 1984)</option>
+                        </select>
+                        <small class="form-help">Mifflin é considerada mais precisa pela Academia Americana de Nutrição para a população geral moderna.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fator_atividade">Fator de Atividade Física (FA) para Gasto Energético Total (GET) *</label>
+                        <select id="fator_atividade" name="fator_atividade">
+                            <option value="1.2">Sedentário (Pouco ou nenhum exercício)</option>
+                            <option value="1.375">Levemente Ativo (Exercício leve 1 a 3 dias/semana)</option>
+                            <option value="1.55">Moderadamente Ativo (Exercício moderado 3 a 5 dias/semana)</option>
+                            <option value="1.725">Muito Ativo (Exercício intenso 6 a 7 dias/semana)</option>
+                            <option value="1.9">Extremamente Ativo (Exercício intenso diário e trabalho físico)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary calc-submit">
+                        <ion-icon name="calculator"></ion-icon> Calcular Resultados
+                    </button>
+                </form>
+
+                <!-- Results Area (Hidden by default) -->
+                <div id="calc-result" class="calc-result hidden">
+                    <div class="result-header">
+                        <h2>Diagnóstico Metabólico</h2>
+                    </div>
+                    
+                    <div class="result-cards">
+                        <div class="result-card highlight-card">
+                            <div class="result-icon"><ion-icon name="flame"></ion-icon></div>
+                            <div class="result-data">
+                                <span class="result-label">Taxa Metabólica Basal (TMB)</span>
+                                <span class="result-value" id="res-tmb">-- <small>kcal/dia</small></span>
+                                <span class="result-desc">Gasto energético de repouso absoluto.</span>
+                            </div>
+                        </div>
+
+                        <div class="result-card get-card">
+                            <div class="result-icon"><ion-icon name="bicycle"></ion-icon></div>
+                            <div class="result-data">
+                                <span class="result-label">Gasto Energético Total (GET)</span>
+                                <span class="result-value" id="res-get">-- <small>kcal/dia</small></span>
+                                <span class="result-desc">TMB + Fator de Atividade (Manutenção).</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Infographic Summary Card -->
+                    <div class="infographic-card">
+                        <div class="info-header">
+                            <div class="info-brand">BioTools</div>
+                            <div class="info-badge">Resultado TMB</div>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-val" id="info-tmb">--</span>
+                                <span class="info-label">Basal (TMB)</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-val" id="info-get">--</span>
+                                <span class="info-label">Manutenção (GET)</span>
+                            </div>
+                        </div>
+                        <div class="info-footer">
+                            Fórmulas: Harris-Benedict & Mifflin-St Jeor
+                        </div>
+                    </div>
+                    
+                    <!-- Sharing Section -->
+                    <div class="share-container">
+                        <span class="share-label">Compartilhar meu resultado:</span>
+                        <div class="share-buttons">
+                            <button type="button" onclick="sharePage('whatsapp')" class="share-btn whatsapp">
+                                <ion-icon name="logo-whatsapp"></ion-icon> WhatsApp
+                            </button>
+                            <button type="button" onclick="sharePage('instagram')" class="share-btn instagram">
+                                <ion-icon name="logo-instagram"></ion-icon> Instagram
+                            </button>
+                            <button type="button" onclick="sharePage('facebook')" class="share-btn facebook">
+                                <ion-icon name="logo-facebook"></ion-icon> Facebook
+                            </button>
+                            <button type="button" onclick="sharePage('linkedin')" class="share-btn linkedin">
+                                <ion-icon name="logo-linkedin"></ion-icon> LinkedIn
+                            </button>
+                            <button type="button" onclick="sharePage('native')" class="share-btn native" title="Mais opções">
+                                <ion-icon name="share-social-outline"></ion-icon> Copiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btn-recalc" class="btn-secondary">Novo Cálculo</button>
+                </div>
+            </div>
+            
+            <!-- New LP Content: Visual Guide -->
+            <div class="scientific-context" style="margin-bottom: 30px;">
+                <h2>Como obter um cálculo exato?</h2>
+                <p>Para que a estimativa da sua TMB seja precisa, siga este guia rápido de coleta de dados:</p>
+                <div class="step-guide">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <strong>Peso em Jejum</strong>
+                        <p>Pese-se ao acordar, após usar o banheiro e ainda em jejum.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <strong>Altura Precisa</strong>
+                        <p>Meça sua altura descalço, com as costas bem eretas contra a parede.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <strong>Nível de Atividade</strong>
+                        <p>Seja honesto. O "Fator de Atividade" é onde a maioria erra o cálculo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scientific-context">
+                <h2>Metodologia Científica e Embasamento</h2>
+                
+                <div class="context-block">
+                    <h3>O que é a Taxa Metabólica Basal (TMB)?</h3>
+                    <p>A Taxa Metabólica Basal (TMB) representa a quantidade mínima de energia (calorias) necessária para manter as funções vitais do organismo em estado de repouso absoluto, jejum de 12 horas e ambiente termoneutro.</p>
+                </div>
+
+                <!-- New LP Content: Reference Table -->
+                <div class="context-block">
+                    <h3>Gasto Calórico por Nível de Atividade</h3>
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nível de Atividade</th>
+                                    <th>Multiplicador</th>
+                                    <th>Exemplo de Rotina</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Sedentário</td>
+                                    <td>1.2</td>
+                                    <td>Trabalho de escritório, sem exercícios.</td>
+                                </tr>
+                                <tr>
+                                    <td>Levemente Ativo</td>
+                                    <td>1.375</td>
+                                    <td>Caminhada ou exercícios leves 1-3x/semana.</td>
+                                </tr>
+                                <tr>
+                                    <td>Moderado</td>
+                                    <td>1.55</td>
+                                    <td>Treino intenso 3-5x por semana.</td>
+                                </tr>
+                                <tr>
+                                    <td>Muito Ativo</td>
+                                    <td>1.725</td>
+                                    <td>Treino pesado diariamente.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- New LP Content: FAQ Section -->
+                <div class="faq-section">
+                    <h3>Perguntas Frequentes (FAQ)</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">A TMB diminui com a idade? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Sim. Com o passar dos anos, há uma tendência natural de perda de massa muscular (sarcopenia). Como o músculo é um tecido metabolicamente caro, sua perda reduz o gasto calórico basal em cerca de 1% a 2% por década após os 30 anos.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Como posso acelerar minha TMB? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            A forma mais eficaz de elevar sua TMB de forma permanente é através do treinamento de força (musculação). Ganhar massa magra aumenta a demanda energética do corpo mesmo em repouso.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Qual fórmula é a melhor? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Para a maioria das pessoas, a fórmula de **Mifflin-St Jeor** é a mais equilibrada. Se você tem um percentual de gordura muito baixo (atletas), a fórmula de Katch-McArdle costuma ser superior, mas exige que você saiba seu percentual de gordura.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="context-block caution-block" style="margin-top: 40px;">
+                    <ion-icon name="warning-outline"></ion-icon>
+                    <div>
+                        <strong>Observação Clínica:</strong>
+                        <p>Fórmulas matemáticas são estimativas. Para precisão absoluta na prática clínica avançada, o padrão-ouro continua sendo a Calorimetria Indireta.</p>
+                    </div>
+                </div>
+                
+                <!-- New LP Content: Next Steps -->
+                <div style="margin-top: 50px; border-top: 1px solid var(--border-color); padding-top: 30px;">
+                    <h3>Próximo Passo Recomendado</h3>
+                    <div class="next-steps-grid">
+                        <a href="calculadora-macronutrientes-dieta.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="nutrition-outline"></ion-icon></div>
+                            <div>
+                                <strong>Calculadora de Macros</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Divida suas calorias em Proteínas e Carbos.</p>
+                            </div>
+                        </a>
+                        <a href="calculadora-indice-massa-corporal.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="body-outline"></ion-icon></div>
+                            <div>
+                                <strong>Índice de Massa Corporal</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Verifique se seu peso está saudável.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="clinical-dev">
+                    <div class="dev-avatar">
+                        <ion-icon name="medkit"></ion-icon>
+                    </div>
+                    <div class="dev-info">
+                        <strong>Desenvolvido com validação clínica por:</strong>
+                        <span>Juarez Bruschi Junior | Biomédico Especialista</span>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Right Column: AdSense Sidebar -->
+        <aside class="calc-sidebar">
+            <div class="adsense-sticky">
+                <div class="ad-label">Publicidade (AdSense)</div>
+                <div class="adsense-placeholder ad-sidebar">
+                    Anúncio Vertical<br>Sidebar Fixa
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer calc-footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 BioTools. Todos os direitos reservados. <strong>Aviso Médico:</strong> O uso destas fórmulas é para triagem e planejamento dietológico. Não substitui o diagnóstico profissional.</p>
+        </div>
+    </footer>
+
+    <!-- Global UI script -->
+    <script src="script-global.js"></script>
+    <!-- Logic Script -->
+    <script src="script-taxa-metabolica-basal.js"></script>
+</body>
+</html>

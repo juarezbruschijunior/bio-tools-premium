@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Carga Máxima Musculação (1RM) Online | BioTools</title>
+    <meta name="description" content="Descubra sua carga máxima para musculação com a ferramenta de 1RM online. Essencial para periodização de treinos de força e nutrição esportiva.">
+    <meta name="keywords" content="calculadora 1rm, carga máxima, força máxima, brzycki, hipertrofia, periodização treino, bio-tools">
+    <meta name="author" content="Juarez Bruschi Junior">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Schema.org Markup for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de Carga Máxima (1RM)",
+      "operatingSystem": "All",
+      "applicationCategory": "HealthApplication",
+      "description": "Calculadora clínica para estimar a carga máxima para 1 repetição baseada em testes submáximos.",
+      "author": {
+        "@type": "Person",
+        "name": "Juarez Bruschi Junior"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calculadora.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .table-rm {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+        .table-rm th, .table-rm td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .table-rm th {
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .table-rm tr:last-child td {
+            border-bottom: none;
+        }
+        .table-rm .carga {
+            font-weight: 700;
+            color: var(--primary);
+        }
+    </style>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3241373482970085" crossorigin="anonymous"></script>
+</head>
+<body class="calculator-page">
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <ion-icon name="fitness-outline" class="logo-icon"></ion-icon>
+                <span>BioTools</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Início</a>
+                <a href="#" class="active">Calculadoras</a>
+                <a href="#">Sobre</a>
+            </nav>
+            <a href="index.html" class="back-link"><ion-icon name="arrow-back-outline"></ion-icon> Voltar</a>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="container calc-layout">
+        
+        <!-- Left Column: The Calculator Tool -->
+        <section class="calc-tool-section">
+            <div class="calc-header">
+                <div class="calc-badge sports" style="background-color: var(--primary);">Ciência do Treinamento de Força</div>
+                <h1>Calculadora de Carga Máxima (1RM)</h1>
+                <p>Estime com precisão a carga máxima para 1 repetição utilizando os protocolos cinéticos mais validados na literatura (Brzycki, Epley, Lombardi e O'Conner).</p>
+            </div>
+
+            <div class="calc-box">
+                <form id="rm-form" class="calc-form">
+                    
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label for="carga">Carga Levantada (kg) *</label>
+                            <input type="number" step="0.5" id="carga" required min="1" max="1000" placeholder="Ex: 80">
+                            <small class="form-help">Peso total (barra + anilhas).</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="reps">Repetições Executadas *</label>
+                            <input type="number" id="reps" required min="2" max="20" placeholder="Ex: 8">
+                            <small class="form-help">Máx. recomendado: 12 repetições.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formula">Equação Preditiva *</label>
+                        <select id="formula" name="formula">
+                            <option value="brzycki">Brzycki (1993) - Mais utilizada globalmente</option>
+                            <option value="epley">Epley (1985) - Ideal para agachamentos pesados</option>
+                            <option value="lombardi">Lombardi (1989) - Focada em levantamento de peso</option>
+                            <option value="oconner">O'Conner et al. (1989) - Conservadora para iniciantes</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary calc-submit">
+                        <ion-icon name="barbell-outline"></ion-icon> Projetar Curva de Força
+                    </button>
+                </form>
+
+                <!-- Results Area -->
+                <div id="calc-result" class="calc-result hidden">
+                    <div class="result-header">
+                        <h2>Análise de Força Dinâmica</h2>
+                    </div>
+                    
+                    <div class="result-cards" style="grid-template-columns: 1fr;">
+                        <div class="result-card highlight-card" style="justify-content: center; text-align: center;">
+                            <div class="result-data">
+                                <span class="result-label">1 Repetição Máxima (1RM) Estimada</span>
+                                <span class="result-value" id="res-1rm">-- <small>kg</small></span>
+                                <span class="result-desc">A carga máxima teórica para uma única execução perfeita.</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Training Zones -->
+                    <div class="result-macros">
+                        <h3>Plano de Cargas por Zona de Treinamento (% de 1RM)</h3>
+                        <table class="table-rm">
+                            <thead>
+                                <tr>
+                                    <th>% 1RM</th>
+                                    <th>Carga Ideal</th>
+                                    <th>Repetições Alvo</th>
+                                    <th>Objetivo Fisiológico</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>100%</td>
+                                    <td class="carga" id="carga-100">-- kg</td>
+                                    <td>1 rep</td>
+                                    <td>Força Máxima Nueral</td>
+                                </tr>
+                                <tr>
+                                    <td>90%</td>
+                                    <td class="carga" id="carga-90">-- kg</td>
+                                    <td>3 - 4 reps</td>
+                                    <td>Força Pura / Potência</td>
+                                </tr>
+                                <tr>
+                                    <td>80%</td>
+                                    <td class="carga" id="carga-80">-- kg</td>
+                                    <td>8 - 10 reps</td>
+                                    <td>Hipertrofia Miofibrilar</td>
+                                </tr>
+                                <tr>
+                                    <td>70%</td>
+                                    <td class="carga" id="carga-70">-- kg</td>
+                                    <td>12 - 15 reps</td>
+                                    <td>Hipertrofia Sarcoplasmática</td>
+                                </tr>
+                                <tr>
+                                    <td>60%</td>
+                                    <td class="carga" id="carga-60">-- kg</td>
+                                    <td>16 - 20 reps</td>
+                                    <td>Resistência Muscular Localizada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Infographic Summary Card -->
+                    <div class="infographic-card">
+                        <div class="info-header">
+                            <div class="info-brand">BioTools</div>
+                            <div class="info-badge">Pico de Força 1RM</div>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-val" id="info-1rm">--</span>
+                                <span class="info-label">Carga Máxima (kg)</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-val" id="info-level">--</span>
+                                <span class="info-label">Estimativa</span>
+                            </div>
+                        </div>
+                        <div class="info-footer">
+                            Fórmula: Brzycki / Epley / Lombardi
+                        </div>
+                    </div>
+                    
+                    <!-- Sharing Section -->
+                    <div class="share-container">
+                        <span class="share-label">Compartilhar meu resultado:</span>
+                        <div class="share-buttons">
+                            <button type="button" onclick="sharePage('whatsapp')" class="share-btn whatsapp">
+                                <ion-icon name="logo-whatsapp"></ion-icon> WhatsApp
+                            </button>
+                            <button type="button" onclick="sharePage('instagram')" class="share-btn instagram">
+                                <ion-icon name="logo-instagram"></ion-icon> Instagram
+                            </button>
+                            <button type="button" onclick="sharePage('facebook')" class="share-btn facebook">
+                                <ion-icon name="logo-facebook"></ion-icon> Facebook
+                            </button>
+                            <button type="button" onclick="sharePage('linkedin')" class="share-btn linkedin">
+                                <ion-icon name="logo-linkedin"></ion-icon> LinkedIn
+                            </button>
+                            <button type="button" onclick="sharePage('native')" class="share-btn native" title="Mais opções">
+                                <ion-icon name="share-social-outline"></ion-icon> Copiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btn-recalc" class="btn-secondary" style="margin-top: 25px;">Recalcular Força</button>
+                </div>
+            </div>
+            
+            <!-- New LP Content: Visual Guide for Strength Safety -->
+            <div class="scientific-context" style="margin-bottom: 30px;">
+                <h2>Como testar sua força com segurança?</h2>
+                <p>O teste de 1RM real é perigoso para iniciantes. Use nosso protocolo de predição seguindo estes passos:</p>
+                <div class="step-guide">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <strong>Aquecimento</strong>
+                        <p>Faça 2 séries leves (15-20 reps) para preparar as articulações.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <strong>Carga de Teste</strong>
+                        <p>Escolha um peso que você falhe entre 4 e 8 repetições.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <strong>Execução</strong>
+                        <p>Mantenha a técnica perfeita. Pare se a postura "quebrar".</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scientific-context">
+                <h2>Metodologia Científica e Embasamento</h2>
+                
+                <div class="context-block">
+                    <h3>O Racional Biomecânico do Teste Submáximo</h3>
+                    <p>Fórmulas como Brzycki e Epley utilizam regressão linear para projetar sua força máxima teórica sem expor seus tendões ao risco de ruptura de um teste de 100% real.</p>
+                </div>
+
+                <!-- New LP Content: Strength FAQ Section -->
+                <div class="faq-section">
+                    <h3>Dúvidas sobre Carga Máxima e Treino</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">Qual a melhor fórmula? Brzycki ou Epley? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Brzycki é considerada mais precisa para exercícios de membros superiores (supino, remada) e repetições abaixo de 10. Epley é muito popular no levantamento de peso básico (agachamento e terra).
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Devo treinar sempre com 100% da carga? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            Nunca. Treinar no limite máximo todos os dias leva ao "overtraining" e estafa do sistema nervoso. A maioria dos programas eficazes trabalha na faixa de 70% a 85% do seu 1RM.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Por que minha força varia tanto de um dia para outro? <ion-icon name="chevron-down-outline"></ion-icon></button>
+                        <div class="faq-answer">
+                            A força não depende só do músculo, mas da eficiência neural, sono, hidratação e níveis de glicogênio. Se você dormiu mal, seu 1RM do dia pode ser até 10% menor.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="context-block caution-block" style="margin-top: 40px;">
+                    <ion-icon name="warning-outline"></ion-icon>
+                    <div>
+                        <strong>Aviso de Segurança:</strong>
+                        <p>A fidedignidade de qualquer equação despenca se o número de repetições inserido for maior que 12. Use cargas pesadas para um cálculo preciso.</p>
+                    </div>
+                </div>
+
+                <!-- New LP Content: Next Steps -->
+                <div style="margin-top: 50px; border-top: 1px solid var(--border-color); padding-top: 30px;">
+                    <h3>Continue sua Evolução</h3>
+                    <div class="next-steps-grid">
+                        <a href="calculadora-macronutrientes-dieta.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="nutrition-outline"></ion-icon></div>
+                            <div>
+                                <strong>Ajustar Proteínas</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Garanta os tijolos para reconstruir seus músculos.</p>
+                            </div>
+                        </a>
+                        <a href="calculadora-percentual-gordura-dobras.html" class="next-step-card">
+                            <div class="next-step-icon"><ion-icon name="body-outline"></ion-icon></div>
+                            <div>
+                                <strong>Avaliar Composição</strong>
+                                <p style="font-size: 0.8rem; margin: 0;">Veja se o ganho de força é massa magra real.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="clinical-dev">
+                    <div class="dev-avatar">
+                        <ion-icon name="medkit"></ion-icon>
+                    </div>
+                    <div class="dev-info">
+                        <strong>Desenvolvido e Auditado por:</strong>
+                        <span>Juarez Bruschi Junior | Especialista Biomédico</span>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Right Column: AdSense Spacer -->
+        <aside class="calc-sidebar">
+            <div class="adsense-sticky">
+                <div class="ad-label">Publicidade (AdSense)</div>
+                <div class="adsense-placeholder ad-sidebar">
+                    Anúncio Vertical<br>Sidebar Fixa
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer calc-footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 BioTools. Todos os direitos reservados. <strong>Aviso:</strong> A execução de exercícios de força próxima a 1RM exige técnica perfeita. Consulte sempre um profissional de Educação Física.</p>
+        </div>
+    </footer>
+
+    <!-- Global UI script -->
+    <script src="script-global.js"></script>
+    <!-- Logic Script -->
+    <script src="script-carga-maxima-1rm.js"></script>
+</body>
+</html>

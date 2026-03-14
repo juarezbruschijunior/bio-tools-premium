@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Zonas de Frequência Cardíaca | BioTools</title>
+    <meta name="description" content="Calcule suas zonas de treinamento cardiovascular com precisão usando os métodos Tanaka e Karvonen.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calculadora.css">
+    <link rel="stylesheet" href="zonasfc.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="calculator-page">
+
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <ion-icon name="fitness-outline" class="logo-icon"></ion-icon>
+                <span>BioTools</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Início</a>
+                <a href="index.html#calculadoras" class="active">Calculadoras</a>
+            </nav>
+            <a href="index.html" class="back-link"><ion-icon name="arrow-back-outline"></ion-icon> Voltar</a>
+        </div>
+    </header>
+
+    <main class="container calc-layout">
+        <section class="calc-tool-section">
+            <div class="calc-box card-hero-header" style="padding: 0; overflow: hidden; margin-bottom: 30px;">
+                <div class="card-hero-image" style="height: 200px; width: 100%; position: relative;">
+                    <img src="assets/img/cardio.png" alt="Monitor Cardíaco" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div style="position: absolute; top: 20px; right: 20px;" class="calc-badge sports">Cárdio</div>
+                </div>
+                <div class="card-hero-content" style="padding: 30px;">
+                    <h1 style="font-size: 2.2rem; margin-bottom: 10px;">Zonas de Frequência Cardíaca</h1>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">Defina suas faixas de treino (Z1–Z5) com precisão usando os métodos de Tanaka e Karvonen.</p>
+                    <button type="button" onclick="document.getElementById('idade').focus()" class="btn-card-cta" style="width: auto; padding: 12px 25px;">Ver Minhas Zonas <ion-icon name="arrow-down-outline"></ion-icon></button>
+                </div>
+            </div>
+
+            <div class="calc-box">
+                <form id="fc-form" class="calc-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="idade">Idade (anos) *</label>
+                            <input type="number" id="idade" name="idade" required placeholder="Ex: 30">
+                        </div>
+                        <div class="form-group">
+                            <label for="fc-repouso">FC Repouso (bpm) - Opcional</label>
+                            <input type="number" id="fc-repouso" name="fc-repouso" placeholder="Ex: 60">
+                            <small class="form-help">Necessário para o Método Karvonen.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="metodo">Fórmula de FCmáx *</label>
+                        <select id="metodo" name="metodo">
+                            <option value="tanaka">Tanaka (208 - 0.7 × idade) - Recomendada</option>
+                            <option value="tradicional">Tradicional (220 - idade)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary calc-submit">
+                        <ion-icon name="heart-half-outline"></ion-icon> Calcular Zonas de Treino
+                    </button>
+                </form>
+
+                <div id="calc-result" class="calc-result hidden">
+                    <div class="result-header">
+                        <h2>Suas Zonas de Treinamento</h2>
+                        <p id="metodo-usado-msg" style="font-size: 0.85rem; color: var(--text-light);"></p>
+                    </div>
+                    
+                    <div class="zones-table-wrapper">
+                        <table class="zones-table">
+                            <thead>
+                                <tr>
+                                    <th>Zona</th>
+                                    <th>Intensidade</th>
+                                    <th>Faixa (BPM)</th>
+                                    <th>Objetivo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="zones-body">
+                                <!-- JS populated -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="result-card fc-summary-card" style="margin-top: 20px;">
+                        <div class="result-data" style="width: 100%; text-align: center;">
+                            <span class="result-label">Frequência Cardíaca Máxima</span>
+                            <span class="result-value" id="res-fc-max">-- <small>bpm</small></span>
+                        </div>
+                    </div>
+
+                    <button id="btn-recalc" class="btn-secondary" style="margin-top: 20px;">Novo Cálculo</button>
+                </div>
+            </div>
+
+            <div class="scientific-context">
+                <h2>Por que treinar por zonas?</h2>
+                <p>Treinar em diferentes zonas de frequência cardíaca garante que você está estimulando os sistemas energéticos corretos para seu objetivo, seja ele queima de gordura, base aeróbica ou potência anaeróbica.</p>
+                
+                <div class="context-block">
+                    <h3>Diferença entre Métodos</h3>
+                    <p><strong>% FCmáx:</strong> Método simples que usa apenas a idade. Útil para iniciantes.</p>
+                    <p><strong>Karvonen:</strong> Leva em conta a frequência cardíaca de repouso, refletindo melhor o nível de condicionamento do indivíduo (FC de Reserva).</p>
+                </div>
+            </div>
+        </section>
+
+        <aside class="calc-sidebar">
+            <div class="adsense-sticky">
+                <div class="ad-label">Publicidade</div>
+                <div class="adsense-placeholder ad-sidebar">Espaço AdSense</div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="main-footer calc-footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 BioTools. Desenvolvido por Dr. Juarez Bruschi Junior.</p>
+        </div>
+    </footer>
+
+    <script src="script-global.js"></script>
+    <script src="zonasfc.js"></script>
+</body>
+</html>

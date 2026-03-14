@@ -1,0 +1,61 @@
+/* vo2max.css */
+.protocol-fields {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px dashed var(--border-color);
+}
+
+.protocol-fields.hidden {
+    display: none;
+}
+
+.calculator-page .sports {
+    background: #eff6ff;
+    color: var(--secondary);
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.radio-card {
+    flex: 1;
+    cursor: pointer;
+}
+
+.radio-card input {
+    display: none;
+}
+
+.radio-content {
+    display: block;
+    padding: 12px;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.radio-card input:checked + .radio-content {
+    background: var(--secondary);
+    color: white;
+    border-color: var(--secondary);
+}
+
+#res-classificacao {
+    font-weight: 600;
+    margin-top: 5px;
+    display: block;
+    font-size: 0.95rem;
+}
+
+.class-excelente { color: #059669; }
+.class-bom { color: #10b981; }
+.class-regular { color: #f59e0b; }
+.class-baixo { color: #ef4444; }

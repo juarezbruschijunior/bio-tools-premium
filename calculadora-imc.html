@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC Profissional | BioTools</title>
+    <link rel="stylesheet" href="calculadora-imc.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body class="imc-body">
+
+    <div class="imc-container">
+        <div class="imc-card">
+            <header class="imc-header">
+                <h1>Calculadora de IMC</h1>
+                <p>Metodologia Científica OMS</p>
+            </header>
+
+            <form id="imc-form">
+                <div class="form-group">
+                    <label for="paciente-nome">Nome do Paciente</label>
+                    <input type="text" id="paciente-nome" placeholder="Ex: João da Silva" value="João da Silva">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="peso">Peso (kg)</label>
+                        <input type="number" id="peso" step="0.1" placeholder="Ex: 75.5" required>
+                        <span id="error-peso" class="error-message">Peso inválido</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="altura">Altura (cm)</label>
+                        <input type="number" id="altura" placeholder="Ex: 175" required>
+                        <span id="error-altura" class="error-message">Altura inválida</span>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="idade">Idade (anos)</label>
+                        <input type="number" id="idade" placeholder="Ex: 30" required>
+                        <span id="error-idade" class="error-message">Idade inválida</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="sexo">Sexo</label>
+                        <select id="sexo" required>
+                            <option value="">Selecione</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="feminino">Feminino</option>
+                        </select>
+                        <span id="error-sexo" class="error-message">Selecione o sexo</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-imc btn-calculate">
+                    <ion-icon name="calculator-outline"></ion-icon> Calcular IMC
+                </button>
+            </form>
+
+            <div id="result-area" class="result-area">
+                <span class="label" style="text-align:center; display:block; color:#7f8c8d; font-size:0.8rem; text-transform:uppercase;">Resultado</span>
+                <span id="result-value" class="result-value">24.5</span>
+                <span id="result-class" class="result-class">Peso Normal</span>
+                
+                <div id="result-obs" class="result-obs">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <button id="btn-save" class="btn-imc btn-save">
+                    <ion-icon name="cloud-upload-outline"></ion-icon> Salvar no Perfil do Paciente
+                </button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 25px;">
+                <a href="perfil-paciente.html" style="color: var(--imc-primary); text-decoration: none; font-size: 0.9rem; font-weight: 500;">
+                    <ion-icon name="arrow-back-outline" style="vertical-align: middle;"></ion-icon> Voltar ao Perfil
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="calculadora-imc.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* get.css */
+.get-card {
+    margin-top: 30px;
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+.get-card .result-icon {
+    background-color: var(--secondary);
+    color: white;
+}
+
+.get-card .result-value {
+    color: var(--secondary);
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de ICE | BioTools PRO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calculadora.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <style>
+        .ice-card.risk { border-color: #ef4444; background: rgba(239, 68, 68, 0.05); }
+        .ice-card.risk .result-value { color: #ef4444; }
+        .ice-card.healthy { border-color: #22c55e; background: rgba(34, 197, 94, 0.05); }
+        .ice-card.healthy .result-value { color: #22c55e; }
+    </style>
+</head>
+<body class="calculator-page">
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo"><ion-icon name="fitness-outline" class="logo-icon"></ion-icon><span>BioTools</span></div>
+            <nav class="main-nav"><a href="index.html">Início</a><a href="index.html#calculadoras">Calculadoras</a></nav>
+        </div>
+    </header>
+
+    <main class="container calc-layout">
+        <section class="calc-tool-section">
+            <a href="index.html" class="back-link"><ion-icon name="arrow-back-outline"></ion-icon> Voltar</a>
+            <header class="calc-header">
+                <span class="calc-badge nutrition">Nutrição Clínica</span>
+                <h1>Índice de Cintura-Estatura (ICE)</h1>
+                <p>Avalie seu risco cardiometabólico através da relação entre sua circunferência abdominal e sua altura.</p>
+            </header>
+
+            <div class="calc-box">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cintura">Cintura (cm)</label>
+                        <input type="number" id="cintura" placeholder="Ex: 85" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="estatura">Estatura (cm)</label>
+                        <input type="number" id="estatura" placeholder="Ex: 175" step="0.1">
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="calcularICE()">Calcular Risco <ion-icon name="heart-outline"></ion-icon></button>
+
+                <div id="resultado-ice" class="result-area hidden">
+                    <div class="result-header"><h2>Resultado da Avaliação</h2></div>
+                    <div id="ice-card" class="result-card">
+                        <div class="result-icon"><ion-icon id="ice-icon" name="analytics-outline"></ion-icon></div>
+                        <div class="result-data">
+                            <span class="result-label">Seu ICE</span>
+                            <span class="result-value" id="ice-val">0.00</span>
+                            <p class="result-desc" id="ice-desc"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="scientific-context">
+                <h2>Importância do ICE</h2>
+                <div class="context-block">
+                    <p>O ICE é considerado por muitos pesquisadores como um preditor de risco cardiometabólico superior ao IMC, pois foca na gordura visceral (abdominal).</p>
+                    <div class="formula-box">ICE = Cintura (cm) / Estatura (cm)</div>
+                    <h4>Pontos de Corte:</h4>
+                    <p>O valor de 0,50 é o limite universal: valores acima indicam risco aumentado para doenças cardiovasculares e diabetes tipo 2.</p>
+                </div>
+            </section>
+        </section>
+        <aside class="calc-sidebar"><div class="adsense-placeholder-vertical">Publicidade</div></aside>
+    </main>
+
+    <script src="ice.js"></script>
+</body>
+</html>

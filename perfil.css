@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* perfil.css - Estilização Personalizada para BioTools */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* 1. Cabeçalho */
+.page-header-perfil {
+    background-color: #2c3e50;
+    color: #ffffff;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.page-header-perfil h2 {
+    font-weight: 500;
+    font-size: 1.5rem;
+}
+
+.page-header-perfil small {
+    display: block;
+    color: #bdc3c7;
+    font-size: 0.85rem;
+}
+
+/* 2. Grid Responsivo */
+.perfil-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Ajustes de Grid p/ tamanhos diferentes */
+@media (max-width: 1100px) {
+    .perfil-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .perfil-container {
+        grid-template-columns: 1fr;
+    }
+    .page-header-perfil {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+/* 3. Cards */
+.perfil-section {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.perfil-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.section-header {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #f1f1f1;
+    padding-bottom: 10px;
+}
+
+.section-header h3 {
+    color: #34495e;
+    font-weight: 700;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-header ion-icon {
+    font-size: 1.4rem;
+    color: #2c3e50;
+}
+
+/* 4. Botões */
+.btn-perfil {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #fff;
+    transition: background-color 0.3s ease, filter 0.3s ease;
+}
+
+.btn-edit {
+    background-color: #e67e22; /* Laranja */
+}
+
+.btn-delete {
+    background-color: #c0392b; /* Vermelho */
+}
+
+.btn-export {
+    background-color: #27ae60; /* Verde */
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid #ddd;
+    color: #ffffff;
+}
+
+.btn-perfil:hover {
+    filter: brightness(1.1);
+}
+
+/* 5. Dados e Métricas dentro dos Cards */
+.bio-info-item, .detalhe-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.bio-info-item strong, .detalhe-item strong {
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.metric-item {
+    background: #fdfdfd;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #f1f1f1;
+    text-align: center;
+}
+
+.metric-item .label {
+    display: block;
+    font-size: 0.75rem;
+    color: #95a5a6;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.metric-item .value {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #2c3e50;
+}
+
+/* 6. Gráficos (Placeholders) */
+.chart-container {
+    margin-top: 20px;
+}
+
+.chart-placeholder {
+    background-color: #ecf0f1;
+    border-radius: 12px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #95a5a6;
+    border: 2px dashed #bdc3c7;
+}
+
+.chart-placeholder ion-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/* 7. Footer */
+.perfil-footer {
+    text-align: center;
+    padding: 40px 0;
+    color: #7f8c8d;
+    font-size: 0.85rem;
+}
+
+/* Ajustes Extras */
+.badge-perfil {
+    background-color: #ebedef;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #34495e;
+}
+/* 8. Dashboard de Avaliação Física Reativa */
+.avaliacao-dashboard {
+    grid-column: span 2;
+    background: linear-gradient(to bottom right, #ffffff, #f8f9fa);
+}
+
+.last-update {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: #95a5a6;
+    font-weight: 400;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .avaliacao-dashboard {
+        grid-column: span 1;
+    }
+}
+
+.dashboard-column h4 {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.8rem;
+    color: #34495e;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.dashboard-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #edf2f7;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2d3748;
+    transition: all 0.2s;
+}
+
+.dashboard-input:focus {
+    border-color: #3498db;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    outline: none;
+}
+
+.btn-save-dashboard {
+    width: 100%;
+    background-color: #2c3e50;
+    justify-content: center;
+    padding: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.link-tool {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 0;
+    transition: color 0.2s;
+}
+
+.link-tool:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+/* Resultados Dashboard */
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.result-box {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #f1f1f1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.result-box .label {
+    font-size: 0.75rem;
+    color: #95a5a6;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.result-box .value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #2c3e50;
+    line-height: 1;
+}
+
+.result-box .value small {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.status-badge {
+    margin-top: 10px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Cores Semânticas */
+.status-normal { background: #e6fffa; color: #2d6a4f; }
+.status-alerta { background: #fffaf0; color: #9c4221; }
+.status-critico { background: #fff5f5; color: #c53030; }
